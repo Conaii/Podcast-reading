@@ -327,6 +327,20 @@
   "reader": "reader.html"
  },
  {
+  "slug": "p30",
+  "folder": "Eisman-AI泡沫真相精读",
+  "cat": "02",
+  "dur": 2415.525442,
+  "audio": "audio/p30.mp3",
+  "docs": [
+   {
+    "url": "docx/p30-d0.docx",
+    "name": "Eisman_AI泡沫真相_精读.docx"
+   }
+  ],
+  "reader": "reader.html"
+ },
+ {
   "slug": "p18",
   "folder": "EmilyChang-Waymo精读",
   "cat": "02",
