@@ -1,0 +1,515 @@
+<!doctype html><html lang="zh-CN" data-theme="paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>霍华德·马克斯：现在像是 1999 · 精读阅读器</title><style>
+:root{
+ --paper:#FBF8F2;--card:#FFFEFB;--ink:#171614;--sub:#6B6559;--faint:#A69E8E;
+ --line:#E6DECD;--soft:#F3EDE0;--acc:#6D28D9;--acc-soft:#EFE8FD;--hl:rgba(250,204,21,.3);
+ --en-size:19px;--cn-size:13.5px;
+ --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+ --cjk:"PingFang SC","Hiragino Sans GB",-apple-system,sans-serif;
+ --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;
+}
+html[data-theme="night"]{
+ --paper:#111110;--card:#1A1917;--ink:#EBE5D8;--sub:#A79F90;--faint:#786F62;
+ --line:#2B2822;--soft:#211E19;--acc:#B49CFF;--acc-soft:#241E38;--hl:rgba(250,204,21,.2);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.75 var(--cjk);-webkit-text-size-adjust:100%}
+.en{font-family:var(--serif)}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px 120px}
+
+/* ============ 顶栏 ============ */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 94%,transparent);
+ backdrop-filter:saturate(1.1) blur(16px);-webkit-backdrop-filter:blur(16px)}
+.bar{display:flex;align-items:center;gap:6px;height:52px;max-width:720px;margin:0 auto;padding:0 18px}
+.brand{flex:1;font:600 10.5px/1 var(--ui);letter-spacing:.22em;color:var(--faint);text-transform:uppercase}
+.brand .dot{color:var(--acc);margin:0 6px}
+.ic{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent;
+ color:var(--sub);font:500 12.5px/1 var(--ui);display:grid;place-items:center;cursor:pointer;padding:0}
+.ic:active{transform:scale(.94)}
+.ic.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs{display:flex;gap:2px;overflow-x:auto;padding:0 18px;max-width:720px;margin:0 auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:none;background:none;color:var(--faint);font:500 13px/1 var(--cjk);
+ padding:9px 13px 11px;cursor:pointer;position:relative;white-space:nowrap}
+.tab sup{font:500 9.5px/1 var(--ui);color:var(--faint);margin-left:2px;top:-.35em;position:relative}
+.tab.on{color:var(--ink);font-weight:700}
+.tab.on sup{color:var(--acc)}
+.tab.on:after{content:"";position:absolute;left:11px;right:11px;bottom:5px;height:2px;
+ background:var(--acc);border-radius:2px}
+.prog{height:2px;background:var(--line);position:relative;overflow:hidden}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc);transition:width .2s linear}
+
+/* ============ 播放器 ============ */
+.pl{display:flex;align-items:center;gap:9px;padding:13px 0 11px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.pbtn{border:none;background:none;color:var(--ink);cursor:pointer;padding:0;display:grid;place-items:center}
+.pbtn.go{width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;font:600 14px/1 var(--ui)}
+.pbtn.s{font:500 11px/1 var(--ui);color:var(--sub);border:1px solid var(--line);border-radius:999px;
+ padding:5px 9px;height:auto;width:auto}
+.pbtn.s.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.pbar{flex:1;height:3px;background:var(--line);border-radius:2px;position:relative;cursor:pointer}
+.pbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ink);border-radius:2px}
+.ptime{font:500 11px/1 var(--ui);color:var(--faint);font-variant-numeric:tabular-nums;min-width:82px;
+ text-align:right}
+
+/* ============ 封面 ============ */
+.cover{padding:34px 0 4px}
+.kick{font:700 10px/1 var(--ui);letter-spacing:.3em;color:var(--acc)}
+h1{font:400 31px/1.24 var(--serif);letter-spacing:-.01em;margin:15px 0 10px;color:var(--ink)}
+.cmeta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;color:var(--faint);
+ font:500 11.5px/1 var(--ui);letter-spacing:.02em}
+.cmeta b{color:var(--sub);font-weight:600}
+.cmeta .sp{width:3px;height:3px;border-radius:50%;background:var(--faint);opacity:.5}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:18px 0 0;padding-bottom:2px;scrollbar-width:none;
+ -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent 100%);
+ mask-image:linear-gradient(90deg,#000 88%,transparent 100%)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:0 0 auto;text-decoration:none;color:var(--sub);border:1px solid var(--line);
+ background:var(--card);border-radius:9px;padding:7px 11px;font:500 11.5px/1.3 var(--cjk);max-width:210px}
+.chips a b{color:var(--acc);font:700 10px/1 var(--ui);letter-spacing:.1em;margin-right:5px}
+.chips a:active{background:var(--soft)}
+.sec-h{font:700 10px/1 var(--ui);letter-spacing:.24em;color:var(--faint);margin:34px 0 12px;
+ display:flex;align-items:center;gap:10px}
+.sec-h:after{content:"";flex:1;height:1px;background:var(--line)}
+.lead p{font-size:15px;margin:13px 0;line-height:1.85;color:var(--ink)}
+.lead p b{background:var(--hl);padding:0 2px;border-radius:2px;font-weight:600}
+.hl{display:grid;gap:8px}
+.hl .it{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px}
+.hl .k{color:var(--acc);font:700 10px/1 var(--ui);letter-spacing:.16em}
+.hl .v{font-size:13.8px;margin-top:5px;line-height:1.7}
+
+/* ============ 逐句 ============ */
+.scene{margin:30px 0 4px;padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:110px}
+.scene .no{font:700 9.5px/1 var(--ui);letter-spacing:.26em;color:var(--acc)}
+.scene h2{font:400 20px/1.35 var(--serif);margin:7px 0 4px}
+.scene .st{color:var(--faint);font:500 11px/1 var(--ui);letter-spacing:.04em}
+.pts{margin:12px 0 6px;padding:0;list-style:none}
+.pts li{font-size:13px;color:var(--sub);padding-left:13px;position:relative;margin:5px 0;line-height:1.6}
+.pts li:before{content:"—";position:absolute;left:0;color:var(--faint)}
+a.sc{display:inline-block;text-decoration:none;color:var(--acc);font:500 11px/1 var(--ui);
+ letter-spacing:.06em;border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));
+ border-radius:999px;padding:6px 11px;background:var(--card)}
+a.sc:hover{background:var(--acc-soft)}
+.line{display:flex;gap:10px;padding:8px 0;align-items:flex-start;border-bottom:1px solid transparent}
+.line:hover{border-bottom-color:var(--line)}
+.lt{flex:0 0 44px;font:500 10.5px/1 var(--ui);color:var(--faint);font-variant-numeric:tabular-nums;
+ background:none;border:none;padding:4px 0;cursor:pointer;text-align:left;letter-spacing:.02em}
+.lt:hover{color:var(--acc)}
+.lt.act{color:var(--acc);font-weight:700}
+.lb{flex:1;min-width:0}
+.lb .t1{font:400 var(--en-size)/1.6 var(--serif);color:var(--ink)}
+.lb .t2{font-size:var(--cn-size);color:var(--sub);margin-top:4px;line-height:1.7}
+.lb .zz{font-size:12.5px;color:var(--sub);margin-top:6px;padding:8px 11px;background:var(--soft);
+ border-radius:8px;border-left:2px solid var(--line)}
+.ln-btn{flex:0 0 auto;border:none;background:none;color:var(--faint);font-size:13px;cursor:pointer;
+ padding:3px 1px;opacity:.45}
+.line:hover .ln-btn{opacity:1}
+.ln-btn:hover{color:var(--acc)}
+body.nocn .lb .t2,body.nocn .lb .zz,body.nocn .card .cn,body.nocn .card .gl{display:none}
+
+/* ============ 词卡 ============ */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;
+ margin:12px 0;position:relative;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.card:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;background:var(--acc);
+ border-radius:0 2px 2px 0;opacity:.55}
+.card .hd{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.card .h{font:600 16px/1.3 var(--serif);color:var(--acc);letter-spacing:.005em}
+.card .ipa{font:400 12px/1 var(--serif);color:var(--faint)}
+.card .go{margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--sub);
+ font:500 10.5px/1 var(--ui);border-radius:999px;padding:5px 11px 5px 9px;cursor:pointer;
+ letter-spacing:.06em;display:inline-flex;align-items:center;gap:6px}
+.card .go:hover{color:var(--acc);border-color:var(--acc)}
+.card .src{font:400 15.5px/1.62 var(--serif);margin:10px 0 5px}
+.card .cn{font-size:13.2px;color:var(--sub);line-height:1.7}
+.card .gl{font-size:13.4px;margin-top:11px;line-height:1.85;color:var(--ink)}
+.card .ex{margin:11px 0 0;padding:0;list-style:none;font-size:13px}
+.card .ex li{padding:7px 0;border-top:1px solid var(--line)}
+.card .ex .l{display:inline-block;color:var(--acc);font:700 9.5px/1 var(--ui);letter-spacing:.12em;
+ margin-right:7px;vertical-align:1px}
+.card .ex .en{font-family:var(--serif);font-size:13.5px}
+.card .ex .z{display:block;color:var(--sub);font-size:12.4px;margin-top:2px}
+.card .alts{font-size:12px;color:var(--sub);margin-top:11px;padding-top:10px;border-top:1px solid var(--line);line-height:1.75}
+.card .alts b{color:var(--acc);font:700 9.5px/1 var(--ui);letter-spacing:.14em;margin-right:8px}
+.card .ft{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.chip{font:500 10px/1 var(--ui);letter-spacing:.06em;border:1px solid var(--line);border-radius:4px;
+ padding:4px 7px;color:var(--faint)}
+.chip.a{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+
+/* ============ 金句 / 词库 / 笔记 ============ */
+/* 金句 */
+.gq{position:relative;margin:0;padding:22px 0 22px 42px;border-top:1px solid var(--line)}
+.gq:first-of-type{border-top:none}
+.gno{position:absolute;left:0;top:26px;font:700 10px/1 var(--ui);color:var(--faint);letter-spacing:.14em}
+.gq-en{margin:0;padding:0;border:none;font:400 17px/1.65 var(--serif);color:var(--ink);text-indent:-.42em}
+.gq-cn{font-size:13.2px;color:var(--sub);margin:9px 0 0;line-height:1.85}
+.gq-btn{margin-top:12px;border:1px solid var(--line);background:var(--card);border-radius:999px;
+ padding:5px 12px 5px 10px;font:500 10.5px/1 var(--ui);color:var(--sub);display:inline-flex;
+ align-items:center;gap:7px;cursor:pointer;letter-spacing:.06em}
+.gq-btn:hover{color:var(--acc);border-color:var(--acc)}
+.tri{width:0;height:0;border-left:6px solid currentColor;border-top:4.5px solid transparent;
+ border-bottom:4.5px solid transparent;display:inline-block}
+.term{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.term .k{flex:0 0 44%;font-family:var(--serif);font-size:14px}
+.term .v{color:var(--sub);font-size:12.8px}
+.notehead{display:flex;align-items:center;gap:7px;margin:4px 0 14px;flex-wrap:wrap}
+.nbtn{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;
+ padding:6px 12px;font:500 11px/1 var(--ui);cursor:pointer;letter-spacing:.04em}
+.nbtn:hover{color:var(--acc);border-color:var(--acc)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:9px 0}
+.note .nt{display:flex;gap:9px;align-items:center;font:500 10.5px/1 var(--ui);color:var(--faint);
+ letter-spacing:.06em}
+.note .nt .lt{flex:0 0 auto;padding:0;color:var(--acc)}
+.note .nt button{border:none;background:none;color:var(--faint);cursor:pointer;font-size:11px}
+.note .nb{font-size:13.8px;margin-top:7px;white-space:pre-wrap;line-height:1.7}
+
+/* ============ 浮层 ============ */
+.banner{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;background:var(--ink);
+ color:var(--paper);font:500 12px/1 var(--ui);padding:10px 8px 10px 16px;border-radius:999px;
+ display:none;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.banner.on{display:flex}
+.banner button{border:none;background:var(--acc);color:#fff;border-radius:999px;padding:5px 12px;
+ font:500 12px/1 var(--ui);cursor:pointer}
+.banner button.x{background:none;color:var(--paper);opacity:.5;padding:5px 6px}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.42);display:none;
+ backdrop-filter:blur(2px)}
+.sheet.on{display:block}
+.sheet .box{position:absolute;left:0;right:0;bottom:0;background:var(--paper);
+ border-radius:20px 20px 0 0;padding:18px 20px calc(18px + env(safe-area-inset-bottom));
+ max-height:78vh;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.12)}
+.sheet h3{font:600 14px/1.4 var(--cjk);margin:0 0 12px;color:var(--ink)}
+.sheet h3 span{color:var(--acc);font-family:var(--ui);font-size:12px}
+.sheet textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;
+ padding:11px 13px;font:inherit;font-size:14px;background:var(--card);color:var(--ink);resize:vertical}
+.sheet .acts{display:flex;gap:9px;margin-top:12px}
+.sheet .acts button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);
+ border-radius:11px;padding:11px;font:600 13px/1 var(--cjk);cursor:pointer}
+.sheet .acts .p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sheet .sr{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;
+ font-size:15px;background:var(--card);color:var(--ink)}
+.res{margin-top:12px}
+.res .r{padding:10px 0;border-bottom:1px solid var(--line);font-size:13.4px;cursor:pointer;line-height:1.6}
+.res .r .tm{color:var(--faint);font:500 10.5px/1 var(--ui);margin-right:8px}
+.res .r:hover{color:var(--acc)}
+.empty{color:var(--faint);font-size:13px;text-align:center;padding:30px 0}
+.hide{display:none}
+</style></head><body><div class="top"><div class="bar"><div class="brand">Pagnie<span class="dot">·</span>精读阅读器</div><button class="ic" id="btnZh" title="盖住中文">中</button><button class="ic" id="btnFont">Aa</button><button class="ic" id="btnTheme">◐</button><button class="ic" id="btnSearch">⌕</button></div><div class="tabs" id="tabs"><button class="tab on" data-tab="read">逐句</button><button class="tab" data-tab="cards">词卡<sup>24</sup></button><button class="tab" data-tab="gold">金句<sup>8</sup></button><button class="tab" data-tab="gloss">词库</button><button class="tab" data-tab="notes">笔记<sup id="noteN">0</sup></button></div><div class="prog"><i id="prog"></i></div></div><div class="wrap"><div class="pl"><button class="pbtn go">▶</button><button class="pbtn s" data-d="m">−5</button><button class="pbtn s" data-d="p">+5</button><div class="pbar"><i></i></div><span class="ptime" id="pt">0:00 / --:--</span><button class="pbtn s" data-d="sp" data-i="0">1×</button><button class="pbtn s" id="shMode">跟</button></div><div id="v-read"></div><div id="v-cards" class="hide"></div><div id="v-gold" class="hide"></div><div id="v-gloss" class="hide"></div><div id="v-notes" class="hide"></div><div style="height:40px"></div></div><audio id="au" preload="metadata" src="audio/marks.mp3"></audio><div class="banner" id="resume"><span>上次听到 稍后 附近</span><button id="resumeGo">继续</button><button id="resumeX">×</button></div><div class="sheet" id="shN"><div class="box"><h3>记一条笔记 · <span id="shT"></span></h3><textarea id="shX" placeholder="写下你的用法、疑问、造句…"></textarea><div class="acts"><button id="shCancel">取消</button><button class="p" id="shSave">保存</button></div></div></div><div class="sheet" id="shSearch"><div class="box"><h3>搜索</h3><input class="sr" id="q" placeholder="搜英文、中文、词卡…"><div class="res" id="res"></div></div></div><div id="expNotes" style="display:none"></div><script>var DATA={"title": "霍华德·马克斯：现在像是 1999", "kick": "W I L L I A M   G R E E N   ×   H O W A R D   M A R K S", "sub": "24 分 40 秒 · 4 场 · 24 张词卡 · 279 句逐字稿", "audio": "audio/marks.mp3", "dur": 1479.71483, "summary": ["2026 年 10 月 22 日，William Green 在自己的播客《Richer, Wiser, Happier》里请来霍华德·马克斯（Oaktree 联席董事长、写了 35 年投资备忘录的人）。整期只有一个问题：**今天的 AI 狂热，像不像 1999 年？**", "马克斯的回答很讲究分寸：**\"像，但是 in kind, not in degree\"——性质像，程度不一定像**。1999 年是\"一项新技术 + 没人算得清怎么赚钱\"，今天也一样；区别在于，当年人们至少说得清互联网怎么变成生意（电商），今天却很少有人能说清 AI 怎么变成利润。", "所以他给出两个判断：一，**AI 会改变世界，但\"改变世界\"和\"投资者赚到钱\"是两件事**；二，**狂热期最容易犯的两个错**——以为今天的龙头永远是龙头，以及专挑便宜的落后者买（\"买彩票心态\"）。"], "highlights": [["一句话结论", "\"最强的比较是 1998–99–2000 的互联网泡沫——in kind, not in degree（性质像，程度不一定）。\""], ["为什么像", "泡沫总是长在\"新东西\"上：想象力没有边界，才会出现\"树能长到天上\"的错觉。纸、木材这种老实行业长不出泡沫。"], ["关键区别", "1999 年人们至少说得出\"互联网怎么赚钱\"（电商）；今天说得出\"AI 怎么赚钱\"的人很少。"], ["最狠的一句", "\"Change the world and investors making money are not the same thing.\"——改变世界，和投资者赚钱，不是一回事。"], ["狂热期的两个错", "① 假设今天的龙头明天还是龙头；② 因为便宜就买落后者——那是买彩票，不是投资。"], ["黄金与比特币", "没有现金流，就没有内在价值，只能靠\"下一个人愿意出更高价\"。他给了数据：2010 年底买黄金，年化 7.7%，同期标普 12.7%。"], ["信贷的看法", "高收益债收益率约 7%，但只有一件事会变：对方还不还得上。业余者别自己挑债，买基金/ETF。"], ["心态", "\"Don't just do something, sit there.\"——别急着做点什么，坐着就好；未来是概率分布，不是单一结局。"]], "golden": [["Not a perfect comparison, and I'm not saying this is true in degree — but in kind, the strongest comparison is to the TMT internet bubble of 98, 99, 2000.", "最强的比较并不完美，我也没说程度上一样——但论性质，最像的是 98–99–2000 年的 TMT 互联网泡沫。", 63.08], ["So I always make this point that the bubbles are around something new, because the imagination is untrammeled.", "我总是强调这一点：泡沫总是围绕新东西出现，因为想象力不受约束。", 222.14], ["Change the world and investors making money are not the same thing.", "改变世界，和投资者赚到钱，不是一回事。", 297.16], ["You shouldn't make the assumption that today's leaders are certain to be tomorrow's leaders.", "你不该假设今天的龙头一定还是明天的龙头。", 416.26], ["People say, well, they have a low probability of success, but maybe a big payoff, so I should buy it. And that's what I call lottery ticket mentality.", "人们会说：成功概率低，但回报可能很大，所以我该买——这就是我说的“买彩票心态”。", 432.72], ["But if you're doing Bitcoin or gold or diamonds or paintings, there is no intrinsic value.", "但如果你做的是比特币、黄金、钻石或油画，那就没有内在价值。", 614.04], ["Risk means more things can happen than will happen.", "风险的意思是：可能发生的事，比实际发生的事要多。", 921.66], ["Don't just do something, sit there.", "别急着做点什么——坐着就好。", 1017.32]], "glossary": [["一、市场与泡沫", [["in kind, not in degree", "性质相似，程度未必"], ["TMT bubble", "科技、媒体、电信泡沫（1998–2000）"], ["untrammeled", "不受约束的（想象力）"], ["intrinsic value", "内在价值"], ["lottery ticket mentality", "买彩票心态"], ["mania / euphoria", "狂热／亢奋"]]], ["二、资产与配置", [["cash flow", "现金流"], ["high yield bond", "高收益债"], ["credit", "信贷（借钱的一方还得上不上）"], ["spread", "利差"], ["ETF", "交易所交易基金"], ["sea change", "根本性转变"]]], ["三、心态与判断", [["even keel", "平稳的心态"], ["probability distribution", "概率分布"], ["humility", "谦逊"], ["long-term gravy train", "长期增长的顺风车"], ["avoid the losers", "先避免输家（Oaktree 的信条）"]]], ["四、口语与表达", [["rhymes with", "与……押韵（比喻相似）"], ["sit there", "按兵不动"], ["piece of the action", "分一杯羹"], ["on my deathbed", "临终时（反问人生优先级）"]]]], "scenes": [{"idx": 1, "title": "最像的不是 2007，是 1999", "en_title": "", "range": [0, 263], "points": ["最强的类比是 98–99–2000 的 TMT 泡沫（in kind, not in degree）", "Nifty Fifty 是老牌公司，次贷是金融发明，都不是\"单一新技术\"", "1999 年人们说得出电商怎么赚钱，今天说不清 AI 怎么赚钱"], "audio": "audio/marks-s1.mp3"}, {"idx": 2, "title": "改变世界，不等于让投资者赚钱", "en_title": "", "range": [263, 497], "points": ["AI 会改变世界，但省下的钱归谁？", "狂热期两个错：假设龙头永远是龙头、买便宜的落后者", "要么押纯新公司（binary bet），要么买本来就很赚钱的老公司"], "audio": "audio/marks-s2.mp3"}, {"idx": 3, "title": "黄金、比特币，与\"没有现金流\"的资产", "en_title": "", "range": [497, 734], "points": ["内在价值来自现金流，没有现金流就无从计算", "石油 147 → 35 美元，\"油还是黑的\"", "2010 年底买黄金年化 7.7%，同期标普 12.7%"], "audio": "audio/marks-s3.mp3"}, {"idx": 4, "title": "信贷、不确定性与\"坐着别动\"", "en_title": "", "range": [734, 1481], "points": ["高收益债约 7%，只有一个变量：还不还得上", "风险＝可能发生的事比实际发生的多", "\"Don't just do something, sit there.\""], "audio": "audio/marks-s4.mp3"}], "sentences": [{"i": 0, "t": 0.0, "s": "Talk there a little bit about pattern recognition and the ability to say this is one of those."}, {"i": 1, "t": 5.76, "s": "And obviously, there's a lot of interest at the moment in your view of the current investment environment."}, {"i": 2, "t": 10.14, "s": "I know you've been on a big trip around Asia and the like over the last three weeks, meeting with lots of clients."}, {"i": 3, "t": 15.12, "s": "I'm sure you're hearing a lot of these questions."}, {"i": 4, "t": 17.34, "s": "In August, you wrote a piece called The Calculus of Value, where you said the market has moved from elevated to worrisome.", "cn": "今年 8 月你写了一篇叫《价值的算法》的备忘录，说市场已经从“偏高”走到“令人不安”。"}, {"i": 5, "t": 23.56, "s": "And I'm wondering, when you look at this period compared, say, to 1973, 74, or 99, 2000, or 2007 to 2008, what is it that rhymes in terms of where we stand in the pendulum between greed and fear and optimism and pessimism and risk tolerance and risk aversion?"}, {"i": 6, "t": 42.92, "s": "and what makes you not think that we're at that kind of extreme yet, if that's still the case, that you don't yet think we're at that kind of extreme, most likely?"}, {"i": 7, "t": 54.98, "s": "Well, I don't have my finger on the pole, so I don't know where we are today or this week."}, {"i": 8, "t": 59.7, "s": "But I think that when you look for comparisons, the strongest comparison, not a perfect comparison, and I'm not saying this is true in degree, William, But in kind, the strongest comparison is to the TMT, internet, dot -com bubble of 98, 99, 2000."}, {"i": 9, "t": 77.38, "s": "The Nifty 50 was different because it was not around one novel technology, and it was around established great companies for the most part."}, {"i": 10, "t": 90.02, "s": "I mean, there were no technological marvels that crapped out in the Nifty 50."}, {"i": 11, "t": 94.84, "s": "And then the years 0567 with the subprime and the mortgage -backed securities, subprime mortgage -backed securities, is not comparable because that was not a technological innovation."}, {"i": 12, "t": 107.22, "s": "That was a financial invention."}, {"i": 13, "t": 110.28, "s": "Nobody thought that subprime mortgage is going to change the business of housing."}, {"i": 14, "t": 115.06, "s": "The houses were unaffected."}, {"i": 15, "t": 116.74, "s": "It's just that they said, well, we can make money by giving financing to a new class of buyers, which turned out to be a bad idea."}, {"i": 16, "t": 124.84, "s": "people who wouldn't document their earnings or their assets."}, {"i": 17, "t": 128.42, "s": "So this is comparable to the internet bubble."}, {"i": 18, "t": 131.98, "s": "People said the internet will change the world."}, {"i": 19, "t": 134.2, "s": "But guess what it did?"}, {"i": 20, "t": 135.72, "s": "Can you imagine today's world without the internet?"}, {"i": 21, "t": 138.7, "s": "It's completely changed in a million ways, including the fact that we're talking over it."}, {"i": 22, "t": 144.58, "s": "So this is comparable."}, {"i": 23, "t": 146.12, "s": "It's a technological innovation that I think is going to change the world."}, {"i": 24, "t": 149.5, "s": "But my recollection is we had a clearer view of how the internet would change the world.", "cn": "但我记得，当年我们对“互联网会怎样改变世界”看得更清楚……今天，我觉得这种清晰反而少了。"}, {"i": 25, "t": 154.0, "s": "and the view of many in 99, 2000 has become true."}, {"i": 26, "t": 160.16, "s": "And I think a lot of the excitement surrounded e -commerce and e -commerce has become a major force."}, {"i": 27, "t": 167.32, "s": "It just feels to me like we had a vision of how that was going to work out and it mostly came true."}, {"i": 28, "t": 173.28, "s": "Today, I think we have less of that."}, {"i": 29, "t": 175.74, "s": "I personally, I'm not an expert."}, {"i": 30, "t": 177.82, "s": "I'm the furthest thing from an expert in the world, but I've never heard anybody tell me how AI is going to change the world."}, {"i": 31, "t": 185.18, "s": "We know it's a powerful force."}, {"i": 32, "t": 186.5, "s": "It can think, it can process data."}, {"i": 33, "t": 188.3, "s": "It has access to all the data that's ever been compiled."}, {"i": 34, "t": 191.74, "s": "Exactly what it's going to do, how that's going to be a business, how people are going to make money at it, how it's going to impact life, I think is less clear."}, {"i": 35, "t": 198.98, "s": "But I do think that the two are comparable."}, {"i": 36, "t": 201.5, "s": "And in both cases, there was a new, new thing that fired the imagination.", "cn": "两次都是因为出现了一个全新的东西，把人的想象力点着了。"}, {"i": 37, "t": 206.22, "s": "And most bubbles are around something new."}, {"i": 38, "t": 208.9, "s": "In 1969, it was growth stock investing."}, {"i": 39, "t": 211.48, "s": "In 2006, it was subprime mortgages."}, {"i": 40, "t": 214.44, "s": "In 1999, it was the internet."}, {"i": 41, "t": 216.32, "s": "In 1720, it was the South Sea Company."}, {"i": 42, "t": 219.16, "s": "And in 1620, it was tulip bulbs in Holland."}, {"i": 43, "t": 222.14, "s": "So I always make this point that the bubbles are around something new, because the imagination is untrammeled and it can go off in a flight of fancy.", "cn": "我一直强调这个点：泡沫总长在新东西上，因为想象力是不受约束的——它可以一路飘进幻想里。"}, {"i": 44, "t": 233.8, "s": "And you can imagine trees growing to the sky."}, {"i": 45, "t": 235.82, "s": "You're never going to have a bubble in paper stocks or timber stocks.", "cn": "纸业股、木材股永远炒不出泡沫——太“没想象力”了。"}, {"i": 46, "t": 240.12, "s": "You know, it's too prosaic."}, {"i": 47, "t": 241.84, "s": "People can say, well, you know, we can tell how many houses you're going to build."}, {"i": 48, "t": 245.82, "s": "We know how much wood is needed in each house."}, {"i": 49, "t": 247.88, "s": "We can't tell where we're going to get it from."}, {"i": 50, "t": 250.36, "s": "And so, you know, you can't have these tree grow to the sky moments in the prosaic areas."}, {"i": 51, "t": 255.64, "s": "It's always something new."}, {"i": 52, "t": 256.9, "s": "You had a very interesting conversation recently, Howard, that I was listening to yesterday with Edward Chancellor, author of Devil Take the Hindmost, which had an important impact on you when you first saw the 2000 bubble."}, {"i": 53, "t": 268.8, "s": "And one of the things you said in that conversation, you made two bold statements."}, {"i": 54, "t": 273.88, "s": "You said, number one, AI will change the world."}, {"i": 55, "t": 276.3, "s": "Number two, most of the companies people are investing in today, in other words, to profit from AI, will end up worthless."}, {"i": 56, "t": 283.28, "s": "And then you said, when the naive or hopeful investor takes the leap that the irresistible trend will produce sure profits.", "cn": "当一个天真或一厢情愿的投资者纵身一跳，认定这股不可阻挡的潮流必然带来确定的利润——麻烦就是从这儿开始的。"}, {"i": 57, "t": 290.44, "s": "That's when you get into trouble."}, {"i": 58, "t": 292.4, "s": "Well, I should go back and reread that, Ramo, I think."}, {"i": 59, "t": 295.44, "s": "But, you know, that's right."}, {"i": 60, "t": 297.16, "s": "And change the world and investors making money are not the same thing.", "cn": "改变世界，和投资者赚到钱，根本是两回事。"}, {"i": 61, "t": 302.68, "s": "And in fact, Warren Buffett pointed out, and I think he said this about the internet."}, {"i": 62, "t": 307.28, "s": "I think it was in his 2000 annual meeting."}, {"i": 63, "t": 310.0, "s": "There's no doubt that the internet will produce a great increase in productivity."}, {"i": 64, "t": 316.5, "s": "It's not clear that it'll have a positive impact on profitability."}, {"i": 65, "t": 321.26, "s": "And I think the same is true of AI."}, {"i": 66, "t": 323.82, "s": "My concern is, I saw that CNN is running an ad."}, {"i": 67, "t": 327.78, "s": "On my travel, I watch CNN International, and they're drumming up interest in a show."}, {"i": 68, "t": 332.94, "s": "And the anchor says to a guest, you say that AI has the ability to eliminate half of entry -level jobs."}, {"i": 69, "t": 340.24, "s": "That was the whole conversation, because then they cut to something else."}, {"i": 70, "t": 343.36, "s": "But the point is, that may be true."}, {"i": 71, "t": 345.84, "s": "And obviously, if you can produce the U .S."}, {"i": 72, "t": 348.96, "s": "GDP and eliminate half the entry -level jobs, it could be more profitable or certainly more productive."}, {"i": 73, "t": 356.06, "s": "But the question is, will it be more profitable?", "cn": "但问题在于：它会更有利润吗？省下来的钱，最后归谁？"}, {"i": 74, "t": 358.2, "s": "To whom will the savings accrue?"}, {"i": 75, "t": 360.14, "s": "If different companies are competing to provide the AI service, maybe they'll compete on price to the point where it's not profitable for them."}, {"i": 76, "t": 366.96, "s": "or if the people who employ AI service compete for market share, maybe all the savings will go to the consumer in the form of lower prices."}, {"i": 77, "t": 377.44, "s": "So exactly how the labor -saving tool with AI is going to turn into profits, I don't think anybody can say."}, {"i": 78, "t": 384.86, "s": "You often like to ask, Howard, what's the mistake here?"}, {"i": 79, "t": 389.24, "s": "And so obviously we don't have any idea how this is going to pan out, But when you ask yourself what would be the likely mistakes worth avoiding at a time like this, particularly for either naive and credulous investors or just for smart investors who get sucked into euphoria, what are the likely mistakes we ought to be trying to avoid here?"}, {"i": 80, "t": 412.92, "s": "What I've seen in euphoria after euphoria is, number one, you shouldn't make the assumption that today's leaders are certain to be the leaders of tomorrow."}, {"i": 81, "t": 421.42, "s": "They may well be, but you should bet your life on it."}, {"i": 82, "t": 424.84, "s": "Number two, you shouldn't assume that because the leaders are selling at high prices, that it's a good idea to invest in the laggards because they're cheaper."}, {"i": 83, "t": 432.72, "s": "People say, well, they have a low probability of success, but maybe a big payoff, so I should buy it.", "cn": "人们会说：成功率低，但万一回报很大呢，那就买吧。这就是我说的“彩票心态”。"}, {"i": 84, "t": 437.62, "s": "And that's what I call lottery ticket mentality."}, {"i": 85, "t": 439.42, "s": "And, you know, if they have a low probability of success, you should accept that that means chances are good of unsuccess."}, {"i": 86, "t": 446.76, "s": "And then on the AI, I'm led to believe that you can make binary bets in companies that have nothing else going on, which will be sink or swim bets."}, {"i": 87, "t": 459.62, "s": "Or you can invest in pre -existing great tech companies, which will get moderate benefits from AI if they're successful, but still be in business and profitable if it's not that big a deal."}, {"i": 88, "t": 473.2, "s": "And now we're back to the very beginning of our conversation."}, {"i": 89, "t": 477.12, "s": "Do you want to have a novel entrepreneurial startup, pure play, which has no revenues and no profits today, but could be a moonshot if it works?", "cn": "还是说，你想要一家纯业务的新创公司——今天没有营收也没有利润，但一旦成了，就是个“登月”级的回报？"}, {"i": 90, "t": 485.04, "s": "Or do you want to invest in a great tech company, which is already existing and making a lot of money, where AI could be incremental, but not life -changing?", "cn": "还是说，你想投一家已经存在、已经很赚钱的伟大科技公司——AI 对它只是加一点分，不会改命？"}, {"i": 91, "t": 495.92, "s": "It's a choice."}, {"i": 92, "t": 497.18, "s": "What's your style?"}, {"i": 93, "t": 498.5, "s": "What's your game plan?"}, {"i": 94, "t": 499.5, "s": "I mean, if you're going to make binary bets on novel companies, you have to understand how risky that is."}, {"i": 95, "t": 507.84, "s": "There's also been a lot of speculation, obviously, both on gold, which recently hit more than $4 ,000 an ounce, and on Bitcoin."}, {"i": 96, "t": 515.32, "s": "And I was looking back at one of your old memos where you were saying either you believe in gold or you don't."}, {"i": 97, "t": 521.38, "s": "And you compared it to whether you believe in God or not."}, {"i": 98, "t": 524.3, "s": "that there's no analytical way, in my opinion, you wrote, to value an asset that doesn't produce cash flow."}, {"i": 99, "t": 530.26, "s": "And I've never been able to bring myself to buy Bitcoin either.", "cn": "我自己也一直没能说服自己去买比特币。"}, {"i": 100, "t": 534.24, "s": "And it's now down about a third since October to $90 ,000 a coin."}, {"i": 101, "t": 539.18, "s": "And you've debated this obviously a lot with your son, Andrew."}, {"i": 102, "t": 543.62, "s": "How do you feel now when you look at Bitcoin and gold and you kind of try to wrestle with whether they belong in someone's portfolio?"}, {"i": 103, "t": 554.3, "s": "Well, look, I and Oaktree consider ourselves value investors."}, {"i": 104, "t": 560.04, "s": "And what the value investor does is you look at a situation, whether it's a stock, a company, a bond, a building, whatever it might be, and you try to figure out its intrinsic value.", "cn": "价值投资者做的事，是看一个标的——股票、公司、债券、楼，什么都行——算出它的内在价值，再拿今天的价格跟它对一对。而内在价值永远来自一个事实：它能赚钱、能盈利、能产生现金流。"}, {"i": 105, "t": 572.56, "s": "And then you see how the price today compares to that intrinsic value."}, {"i": 106, "t": 577.58, "s": "And intrinsic value invariably comes from the fact that it can make money, that it can be profitable and produce cash flow."}, {"i": 107, "t": 585.32, "s": "And so, you know, let's say I have a building and it produces a million dollars a year in profit."}, {"i": 108, "t": 589.98, "s": "I'd like to sell it."}, {"i": 109, "t": 590.94, "s": "You'd like to buy it."}, {"i": 110, "t": 591.94, "s": "We can have a discussion."}, {"i": 111, "t": 593.5, "s": "And I say, I'd like $12 million for it, in which case you'll get an 8 % rate of return."}, {"i": 112, "t": 598.78, "s": "And you say, no, I want to pay $8 million for it because I want a 12 % return because it's risky."}, {"i": 113, "t": 603.6, "s": "And I say, no, you can have to pay $11 million."}, {"i": 114, "t": 606.14, "s": "We got, I'll give you a 9 % return, but that'll go up over time."}, {"i": 115, "t": 608.88, "s": "So we can talk, but we're talking in a range."}, {"i": 116, "t": 611.34, "s": "centered around the value."}, {"i": 117, "t": 614.04, "s": "But if you're doing Bitcoin or gold or diamonds or paintings, there is no intrinsic value."}, {"i": 118, "t": 621.46, "s": "And I always talk about oil.", "cn": "我老拿石油举例。我记得 07 年 6、7 月一桶 147 美元，到了（次年）1 月只剩 35 美元。油本身什么都没变：它还是黑的，还是能把灯点亮。……石油没有内在价值；这类资产的全部价值，就是市场愿意出的那个价。"}, {"i": 119, "t": 623.62, "s": "Oil, as I recall, oil, William, was $147 a barrel in June or July of 07, and then $35 a barrel in January."}, {"i": 120, "t": 633.82, "s": "Nothing changed about oil."}, {"i": 121, "t": 635.56, "s": "It was still black."}, {"i": 122, "t": 636.62, "s": "It still made the lights go."}, {"i": 123, "t": 638.5, "s": "We were using it faster than we were finding it."}, {"i": 124, "t": 641.34, "s": "Oil doesn't have an intrinsic value."}, {"i": 125, "t": 643.28, "s": "And all these assets, all they're worth, their price is what the market will bear."}, {"i": 126, "t": 649.6, "s": "How can you invest analytically?"}, {"i": 127, "t": 651.42, "s": "If I say to a gold fan or a Bitcoin fan, well, what do you think the price will be in a year?"}, {"i": 128, "t": 656.86, "s": "How do they reach that conclusion?"}, {"i": 129, "t": 658.82, "s": "What do they base it on if they don't have cash flow to base that conclusion on?"}, {"i": 130, "t": 664.16, "s": "And what I think I said in the memo, you can invest in it out of superstition."}, {"i": 131, "t": 670.2, "s": "Gold."}, {"i": 132, "t": 670.68, "s": "You can invest in it because you think it'll go up.", "cn": "你可以因为相信它是“价值储藏”而买它——毕竟它一直如此；但你不能拿“内在价值”这个理由，用分析的方式投它。"}, {"i": 133, "t": 674.16, "s": "You can invest in it because you think it'll be a store of value because it always has."}, {"i": 134, "t": 679.88, "s": "But you can't invest in it analytically on the basis of something called intrinsic value."}, {"i": 135, "t": 684.98, "s": "I still think that's true."}, {"i": 136, "t": 687.06, "s": "So the people who bought gold a year ago have made a ton of money."}, {"i": 137, "t": 690.94, "s": "I just happened to look at the numbers at my lunch before coming here to do this phone call with you."}, {"i": 138, "t": 696.14, "s": "And if you bought gold at the end of 2010, I think you've had a 7 .7 % annual return since then.", "cn": "如果你 2010 年底买黄金，到现在年化大约 7.7%；同一时间买标普，年化 12.7%。所以黄金不算灾难，但你也不该被这一个月的涨幅带跑——它一直是个不温不火的投资。"}, {"i": 139, "t": 705.68, "s": "And if you bought the S &P at the same time, you've had a 12 .7 % rate of return."}, {"i": 140, "t": 712.28, "s": "So it's not that gold is a disaster, but you shouldn't be distracted by the gains of the last month."}, {"i": 141, "t": 720.06, "s": "It's been a lackluster investment."}, {"i": 142, "t": 721.68, "s": "You wrote a really important memo called Sea Change in, I think, December 2022, where you talked about really the end of an era where we could rely on declining interest rates that had gone on since 1980."}, {"i": 143, "t": 736.78, "s": "And one thing you wrote in that memo was investors can now potentially get solid returns from credit instruments, meaning they no longer have to rely as heavily on riskier investments to achieve their overall return targets."}, {"i": 144, "t": 748.9, "s": "Can you talk a little bit about the best way for regular investors to take advantage of opportunities in areas like high yield bonds and the like?"}, {"i": 145, "t": 757.18, "s": "Because this is an area where my ignorance really runs deep."}, {"i": 146, "t": 760.7, "s": "And obviously your knowledge runs very deep."}, {"i": 147, "t": 762.92, "s": "Like if we actually want to get equity like returns in a fairly worrisome environment, what do you do?"}, {"i": 148, "t": 771.0, "s": "What's a smart, practical way for a regular investor to do that?"}, {"i": 149, "t": 774.56, "s": "Well, high -yield bonds, for example, are part of a group of assets."}, {"i": 150, "t": 780.02, "s": "I call them lending assets."}, {"i": 151, "t": 782.04, "s": "The world calls them debt or fixed income or bonds or notes or loans, but they all fall under the same heading.", "cn": "世人管它们叫债务、固定收益、债券、票据或者贷款，其实都归在同一类：你把钱给别人，他向你“租”这笔钱，承诺每半年付一次利息，到期把本金还你。它叫 fixed income，因为结果是固定的。"}, {"i": 152, "t": 789.38, "s": "And they're all instruments where you give somebody your money, they rent it from you, and they promise to pay you interest every six months and then give you your money back at the end."}, {"i": 153, "t": 799.72, "s": "And you can take those facts and do a calculation and figure out what the rate of return will be if you lend them money at that rate of interest today and they pay you back at the end."}, {"i": 154, "t": 811.96, "s": "And it's called fixed income because the outcome is fixed."}, {"i": 155, "t": 814.88, "s": "It's a contractual relationship that promises a fixed return."}, {"i": 156, "t": 818.52, "s": "And so there's only one moving piece in the whole equation."}, {"i": 157, "t": 822.34, "s": "Once you've bought it and the interest rate is set and the price at maturity is set, you've paid a fixed price, there's only one moving piece, which is the probability that they'll keep the promise of interest in principle.", "cn": "一旦你买下它，利率定了、到期价也定了、价钱也付死了，整个等式里就只剩一个变量：对方“守约”——按时付息、到期还本——的概率。评估这个概率是信贷分析员的工作，而这件事相当晦涩。"}, {"i": 158, "t": 832.96, "s": "And it's the job of the credit analyst to assess that."}, {"i": 159, "t": 836.94, "s": "And it's a fairly arcane thing."}, {"i": 160, "t": 839.58, "s": "You know, people buy stocks because they like the idea of the company or they like the product or something like that."}, {"i": 161, "t": 844.38, "s": "I don't think it's a great idea, but they do."}, {"i": 162, "t": 846.78, "s": "Credit analysis is more arcane."}, {"i": 163, "t": 848.8, "s": "You can't say, well, I like they make good hamburgers, so I'm going to buy their bonds."}, {"i": 164, "t": 852.34, "s": "It's a totally different story."}, {"i": 165, "t": 854.0, "s": "So for most people who are listening, well, let me say this."}, {"i": 166, "t": 858.92, "s": "In most areas, the amateur should go into funds or ETFs or some managed product.", "cn": "在多数领域，业余者就该去买基金、ETF 这类有人管理的产品。……拿到平均回报很容易，拿到高于平均的回报非常难；可如果你满足于平均，就能用成本不高的产品，大概率把平均拿到手。……高收益债现在收益约 7%。"}, {"i": 167, "t": 866.68, "s": "Remember what Charlie Munger said."}, {"i": 168, "t": 868.52, "s": "It's not easy."}, {"i": 169, "t": 869.92, "s": "In fact, things as easy is stupid."}, {"i": 170, "t": 872.34, "s": "So that's true in the things I do, but it's also true, in my opinion, for stocks, mutual funds, ETFs, index funds, something like that."}, {"i": 171, "t": 880.26, "s": "and investing is a funny business."}, {"i": 172, "t": 882.86, "s": "It's very easy to get an average return."}, {"i": 173, "t": 885.02, "s": "It's very hard to get an above average return."}, {"i": 174, "t": 887.38, "s": "But if you're content with an average return, you can get managed products at a relatively low cost and have a high probability of getting an average return."}, {"i": 175, "t": 896.32, "s": "And the point is that, you know, I .O."}, {"i": 176, "t": 898.62, "s": "bonds yield around seven."}, {"i": 177, "t": 900.52, "s": "Other forms of credit may have a slightly higher return."}, {"i": 178, "t": 904.62, "s": "And if you're happy with that, there are lots of managed products that'll deliver it."}, {"i": 179, "t": 910.38, "s": "Going back to this general question that we've been discussing about dealing with risk and dealing with uncertainty, you often quote one of your favorite adages, which is from Elroy Dimson, who said risk means more things can happen than will happen."}, {"i": 180, "t": 925.32, "s": "And it feels like the range of possible things that can happen today is wider than it's been in the past."}, {"i": 181, "t": 933.24, "s": "And I'm wondering how you deal with it, not only as an investor, but actually personally, this sense, you know, as you talk to your kids or as you talk to your grandkids, like how one actually keeps an even keel in a period where you often quote a lovely line from Peter Bernstein, who said, we walk every day into the great unknown."}, {"i": 182, "t": 954.2, "s": "How do we deal with it?"}, {"i": 183, "t": 956.42, "s": "Well, first of all, I've concluded in the last few months, William, that the toughest questions I get are the ones that start with how."}, {"i": 184, "t": 964.84, "s": "Because I can tell you what you have to do."}, {"i": 185, "t": 967.74, "s": "You have to keep an even keel.", "cn": "你必须保持平稳。……你要是任由情绪带着走——兴奋时买进（而兴奋通常意味着价格已经很高），沮丧时卖出（而沮丧通常意味着价格已经很低）——结果一定适得其反。所以我说，心态平稳是根本。"}, {"i": 186, "t": 969.3, "s": "I can tell you that it may be desirable if you want to be, quote, safe to have a more defensive portfolio."}, {"i": 187, "t": 977.88, "s": "you."}, {"i": 188, "t": 978.78, "s": "But how to make that decision and how to keep an even keel is a little harder."}, {"i": 189, "t": 985.2, "s": "But obviously, if you let your emotions run away with you, if you buy when things get exciting, which usually means when prices are high, and you sell when things get depressing, which usually means prices are low, it's obviously going to be very counterproductive."}, {"i": 190, "t": 1002.06, "s": "So I think the even keel is essential."}, {"i": 191, "t": 1004.64, "s": "And I think most of the people that you met with and written about have a pretty even keel."}, {"i": 192, "t": 1010.28, "s": "So that's my strongest recommendation."}, {"i": 193, "t": 1012.28, "s": "And this goes back to not being hyperactivity, not trading, not trading all the time."}, {"i": 194, "t": 1017.32, "s": "Don't just do something, sit there."}, {"i": 195, "t": 1020.78, "s": "Investing is not a, it's not a fluke that it works."}, {"i": 196, "t": 1025.14, "s": "It's not a pachinko game or a roulette wheel."}, {"i": 197, "t": 1029.42, "s": "It works over time because economies grow and companies improve their profitability over time."}, {"i": 198, "t": 1038.56, "s": "And the most important thing for investors is to get on that gravy train and stay on it.", "cn": "对投资者来说最重要的事，是搭上那趟顺风车，然后一直待在上面：投，早投，多投，然后别去乱动它。"}, {"i": 199, "t": 1044.66, "s": "Invest, invest early, invest a lot, and don't tamper with it."}, {"i": 200, "t": 1049.84, "s": "And having your emotions under control is essential if you're going to be able to do that last thing of don't tamper with it."}, {"i": 201, "t": 1057.54, "s": "And getting on the gravy train and staying on it and not tampering with it is much more important than getting on, getting off, picking the right times to get in and picking the right times to get out, picking exactly the stocks that'll go up the most and avoiding the stocks that'll go up the least."}, {"i": 202, "t": 1071.96, "s": "That's all kind of just embroidering around the edges."}, {"i": 203, "t": 1076.18, "s": "The most important thing is to be a long -term investor."}, {"i": 204, "t": 1079.1, "s": "You also said to me something that really helped me in the chapter that I wrote about you in my book about just not overreaching."}, {"i": 205, "t": 1085.46, "s": "like the big question being how much you push the envelope."}, {"i": 206, "t": 1089.66, "s": "And I think that's another really key thing is just ensuring survival."}, {"i": 207, "t": 1093.6, "s": "But I was also very struck, you quoted something in your Risk Revisited Again memo from 2015, where you said, in my personal life, I tend to incorporate another of Einstein's comments, which is, I never think of the future, it comes soon enough."}, {"i": 208, "t": 1107.6, "s": "And I was wondering whether you were being kind of facile, a little bit facetious, or whether actually that is something that helps you get through uncertainty, that idea."}, {"i": 209, "t": 1117.76, "s": "I'm not a futurist."}, {"i": 210, "t": 1119.1, "s": "I don't think that my vision of the future is bound to be more right than anybody else's."}, {"i": 211, "t": 1123.68, "s": "So no, I don't think about it that much."}, {"i": 212, "t": 1125.7, "s": "And I just try to do, you know, all these things are a little bit counterintuitive and a little illogical."}, {"i": 213, "t": 1132.22, "s": "I just try to think of laboring in the here and now to buy things that are going to do okay."}, {"i": 214, "t": 1137.12, "s": "Well, then you say, yeah, But Howard, in order to know whether something's going to do okay, don't you have to have a view of the future?"}, {"i": 215, "t": 1142.58, "s": "Yeah, well, you kind of do, but don't think you know everything."}, {"i": 216, "t": 1146.38, "s": "Don't think you have it right."}, {"i": 217, "t": 1148.16, "s": "You quoted Elroy Dempsey."}, {"i": 218, "t": 1149.92, "s": "The future is not a set single thing that if you're smart enough, you can figure it out what it's going to be and it's going to materialize and make you right.", "cn": "未来不是一件定死的事——聪明到一定程度就能算准它、然后如期发生、证明你对。未来是一个概率分布，是每一件事上的一组可能性，明年的 GDP、明年的通胀，都是如此。……最终只会发生一件，但可能发生的有很多。所以我认为，谦逊是远离麻烦的好办法。"}, {"i": 219, "t": 1158.04, "s": "It's a probability distribution."}, {"i": 220, "t": 1159.86, "s": "It's a range of possibilities in each thing, whether it's GDP growth next year or inflation next year or who's going to win the next election, who's going to win the next World Series or, you know, whether we're going to have geopolitical peace or any of these things."}, {"i": 221, "t": 1174.24, "s": "Only one thing will happen, but many things can."}, {"i": 222, "t": 1178.32, "s": "And you should accept that."}, {"i": 223, "t": 1180.14, "s": "You should accept that it introduces uncertainty into the equation."}, {"i": 224, "t": 1183.98, "s": "And you shouldn't form a certainty around one outcome and bet heavily on it unless you have special expertise, which very few people do."}, {"i": 225, "t": 1194.34, "s": "So I think that humility is a great way to stand out of trouble."}, {"i": 226, "t": 1198.42, "s": "And I once wrote in some memo or other about my favorite fortune cookie."}, {"i": 227, "t": 1203.08, "s": "You probably read that one too."}, {"i": 228, "t": 1204.66, "s": "But it said that the cautious seldom err or write great poetry."}, {"i": 229, "t": 1211.16, "s": "Every person has to decide for themselves."}, {"i": 230, "t": 1213.52, "s": "Do I want to try to write great poetry and get rich if my bets are right?"}, {"i": 231, "t": 1218.54, "s": "or do I want to avoid erring and be sure that I'll do okay if my bets are wrong?"}, {"i": 232, "t": 1224.32, "s": "It's a choice."}, {"i": 233, "t": 1225.28, "s": "You can't have both."}, {"i": 234, "t": 1226.28, "s": "Or you can try to do both, but you have to put your emphasis on one or the other."}, {"i": 235, "t": 1230.34, "s": "You can't emphasize both at the same time."}, {"i": 236, "t": 1232.5, "s": "And so this is a matter of mindset that I think most people should adopt."}, {"i": 237, "t": 1238.48, "s": "And life is uncertain."}, {"i": 238, "t": 1240.42, "s": "The future is uncertain."}, {"i": 239, "t": 1241.4, "s": "Investing is uncertain."}, {"i": 240, "t": 1242.7, "s": "Are you going to go for winners or are you going to try to avoid losers?"}, {"i": 241, "t": 1246.38, "s": "I wanted to ask you one last quick question."}, {"i": 242, "t": 1249.28, "s": "I was struck the other day when I was listening to a conversation between you and your Oak Tree co -founders, Bruce Karsh and Sheldon Stone, that Sheldon said that when he first met you back in 1983 and came to work with you in high yield debt, you talked even then about the importance of having a balanced life and having time to enjoy your personal life."}, {"i": 243, "t": 1268.38, "s": "And Bruce also talked about the importance of family to you and all of the founders of Oak Tree."}, {"i": 244, "t": 1274.5, "s": "And I was very struck as I was looking back on your life that you found plenty of time to play tennis and backgammon and card games with friends like Bruce Newberg and to buy and decorate and fix up houses and spend time with your kids and grandkids."}, {"i": 245, "t": 1289.46, "s": "And you mentioned even that you'd spent thousands of hours playing backgammon and card games with Bruce Newberg over 40 years."}, {"i": 246, "t": 1296.24, "s": "what advice do you have for investors or other professionals who clearly need to work really hard to compete and yet you also want to have a balanced life in some form and you don't want to just look back and be like yeah i made an enormous amount of money and i never got to hang out with my family at all or my friends or to enjoy my hobbies well you know we all have to choose what's important to us."}, {"i": 247, "t": 1322.08, "s": "Charlie Munger used to say, oh, that guy's a maniac."}, {"i": 248, "t": 1325.38, "s": "A maniac was somebody who only cared about working hard and making money."}, {"i": 249, "t": 1328.86, "s": "You have to decide whether that's for you."}, {"i": 250, "t": 1331.26, "s": "And it's not for me."}, {"i": 251, "t": 1333.68, "s": "And the tritest of all the sayings is that nobody on their deathbed ever said, I wish I worked more."}, {"i": 252, "t": 1338.86, "s": "And I think it's true."}, {"i": 253, "t": 1339.96, "s": "And that's not how I'm living my life."}, {"i": 254, "t": 1342.08, "s": "And I have, as you say, pursuits that I enjoy greatly, I wouldn't give them up."}, {"i": 255, "t": 1346.6, "s": "And once you have enough money or more than enough money, why should you give away part of your enjoyment to have more?"}, {"i": 256, "t": 1354.02, "s": "I think the greatest saying that I always use when I give advice to young people is from the writer Christopher Morley, who said, there is only one success, to be able to live your life in your own way.", "cn": "我给年轻人建议时最常引的一句话，出自作家 Christopher Morley：成功只有一种——能按自己的方式过完这一生。难就难在，搞清楚“你的方式”到底是什么。"}, {"i": 257, "t": 1368.76, "s": "Now, the hard part is figuring out what your way is."}, {"i": 258, "t": 1371.86, "s": "What is it that you're 22, you're figuring out a career course, what is it that will make you happy at 70?"}, {"i": 259, "t": 1379.74, "s": "not easy to know."}, {"i": 260, "t": 1381.14, "s": "We change."}, {"i": 261, "t": 1382.2, "s": "We sometimes have an inaccurate vision of ourselves."}, {"i": 262, "t": 1385.2, "s": "If I described myself to you 40 years ago, I would not describe the person I am today, mainly because maybe I was wrong and maybe I changed."}, {"i": 263, "t": 1393.38, "s": "But yet, our goal should be to get to the end and say, I'm happy with the choices I made."}, {"i": 264, "t": 1401.28, "s": "Again, that should be a choice that is made consciously."}, {"i": 265, "t": 1405.34, "s": "And just pursuing work and money and career and prestige because other people are doing it because it's glorified in the media or because you want to emulate XYZ, become the richest man in the world, you shouldn't do it unless it's really right for you."}, {"i": 266, "t": 1419.66, "s": "And I don't think it's right for most people."}, {"i": 267, "t": 1421.9, "s": "So I think live your life your way."}, {"i": 268, "t": 1424.88, "s": "Figure out what's good for you and pursue it."}, {"i": 269, "t": 1427.52, "s": "I feel like when I look at your life, you've done a great job of setting things up so that it suits you."}, {"i": 270, "t": 1433.16, "s": "So you're writing memos, which you love doing."}, {"i": 271, "t": 1435.72, "s": "You're not making individual investments yourself."}, {"i": 272, "t": 1437.76, "s": "You're not managing lots of employees."}, {"i": 273, "t": 1439.92, "s": "You're setting the firm's investment philosophy and meeting clients."}, {"i": 274, "t": 1443.26, "s": "And there's something really lovely about seeing the way you've set yourself up in this sort of very internally aligned way."}, {"i": 275, "t": 1450.18, "s": "So it's a great model for us all."}, {"i": 276, "t": 1453.1, "s": "Thank you."}, {"i": 277, "t": 1453.8, "s": "Well, you know, William, my idol, Warren Buffett, always says he skips to work in the morning and I feel I do and I'm happy to go to work and I like what I do."}, {"i": 278, "t": 1461.58, "s": "I hope to keep doing it for a long time to come."}], "cards": [{"scene": 1, "head": "the calculus of value", "ipa": "/ˈkælkjələs əv ˈvæljuː/", "src": "In August, you wrote a piece called The Calculus of Value, where you said the market has moved from elevated to worrisome.", "src_cn": "今年 8 月你写了一篇叫《价值的算法》的备忘录，说市场已经从“偏高”走到“令人不安”。【商业 / 财经】", "gloss": "calculus 本义是微积分，日常引申为“一套算法、一套算计逻辑”；the calculus of value 就是判断一样东西值多少钱的那套算法——现金流、利率、风险溢价怎么互相换算。它不是数学词汇，而是把“算账的框架”说得很文雅的说法，备忘录用这种抽象名词正是马克斯的风格（他还写过 Sea Change、Risk Revisited Again）。注意 elevated → worrisome 这对形容词的分寸：elevated 是“估值偏高但还没疯”，worrisome 是“开始让人担心”。这句话在口语里也能用，只是语气偏正式。这句在对话里的作用：主持人用马克斯自己 8 月备忘录的标题起手，把“现在到底贵不贵”这个话题先锚住。", "examples": [["投研", "Once rates stay high for longer, the whole calculus of value shifts.", "一旦利率长期维持高位，整套估值算法就变了。"], ["职场", "Her calculus of value is simple: time, freedom, and people she likes.", "她衡量一份工作的算法很简单：时间、自由，还有喜欢共事的人。"], ["日常", "For him the calculus of value is not the price but how long it lasts.", "对他来说，值不值不看价格，看能用多久。"]], "alts": "valuation framework（估值框架，直白） | the math of value（口语化说法） | how you price things（最朴素）", "cefr": "C1", "speak": [3, "聊估值、取舍时显得专业，闲聊里别硬用"], "write": [5, "财经与议论文都好用，抽象名词有分量"], "t": 17.34}, {"scene": 1, "head": "in kind, not in degree", "ipa": "/ɪn kaɪnd/", "src": "Not a perfect comparison, and I'm not saying this is true in degree, William — but in kind, the strongest comparison is to the TMT internet dot-com bubble of 98, 99, 2000.", "src_cn": "这不是完美类比，我也没说程度上一样，William——但论性质，最像的是 98、99、2000 年那场 TMT 互联网/达康泡沫。【商业 / 财经】", "gloss": "kind 是“种类、性质”，degree 是“程度”；in kind 在这里不是“以实物支付”，而是“在性质上”，和 in degree（在程度上）成对使用。这是英文里区分“像不像”和“像多少”的经典对举：同类的东西可以程度不同，不同类的东西再像也不是一回事。TMT = technology, media, telecom，2000 年前后券商对互联网板块的标准叫法；dot-com 则点明那批 .com 公司。马克斯用这套说法给自己留了退路——不比崩盘幅度，只比泡沫的成因结构。这句在对话里的作用：全片的中心论点句，先限定“像 1999”的边界，后面所有类比都建在它上面。", "examples": [["类比", "The two crises differ in degree, not in kind.", "这两场危机是程度不同，不是性质不同。"], ["管理", "It's a difference in kind, not just in degree — this is a new business model.", "这是性质上的不同，不只是程度——这是全新的商业模式。"], ["饮食", "These two diets are similar in kind but differ in degree.", "这两种饮食方式同类，但程度差别很大。"]], "alts": "qualitatively / quantitatively（性质上 / 数量上，学术对） | of the same nature（同性质，书面） | the same species of mistake（同一种错误，比喻）", "cefr": "C1", "speak": [3, "抽象对举，论证时很有力"], "write": [5, "议论文区分“性质/程度”的利器"], "t": 63.48}, {"scene": 1, "head": "a clearer view", "ipa": "/ˈklɪrər vjuː/", "src": "But my recollection is we had a clearer view of how the internet would change the world. ... Today, I think we have less of that.", "src_cn": "但我记得，当年我们对“互联网会怎样改变世界”看得更清楚……今天，我觉得这种清晰反而少了。【商业 / 财经】", "gloss": "a clearer view of sth = 对某事的图景更清晰、更有把握；view 这里是“看法、图景”，不是“风景”。my recollection is (that)... 是很马克斯的起手式：不查资料、只凭记忆，既谦虚又给自己留余地。后面 we have less of that 是英文常见的省略——less of that clarity，避免重复。他说的是实质差别：1999 年的人至少讲得出电商怎么落地、怎么赚钱，今天没人讲得清 AI 的钱从哪儿来。这句在对话里的作用：全场最关键的一次对照，为后面“改变世界≠赚钱”埋下伏笔。", "examples": [["投研", "We have a much clearer view of the risks than we did a year ago.", "我们对风险的看法比一年前清楚多了。"], ["职场", "My recollection is the deadline was Friday, not Monday.", "我记得截止日期是周五，不是周一。"], ["日常", "He has a clearer view of what he wants now that he has quit.", "辞职之后，他对自己想要什么清楚多了。"]], "alts": "a better handle on（更摸得清，口语） | a sharper picture of（更清晰的图景） | clarity about（名词，清晰度）", "cefr": "B2", "speak": [4, "表达“看得更清楚/更有把握”很自然"], "write": [4, "叙述、分析都能用"], "t": 149.5}, {"scene": 1, "head": "fire the imagination", "ipa": "/ˈfaɪər ði ɪˌmædʒɪˈneɪʃn/", "src": "And in both cases, there was a new, new thing that fired the imagination.", "src_cn": "两次都是因为出现了一个全新的东西，把人的想象力点着了。【商业 / 财经】", "gloss": "fire 这里是“点燃、激发”，fire the imagination = 让想象烧起来，比 inspire 更有画面感，常搭 imagination / enthusiasm / ambition。a new, new thing 是马克斯故意叠词强调，也暗合 2001 年那本写硅谷的书《The New New Thing》——新到没有先例可参照的东西。它的反面状态就是后面那个词：prosaic（乏味到没有想象空间）。这句话在口语和财经评论里都常见，几乎是描述泡沫成因的套话。这句在对话里的作用：把“泡沫为什么总长在新东西上”压缩成一句可复用的判断，是整段的转折点。", "examples": [["投资", "Cheap money and a new technology fired the imagination of a generation of investors.", "便宜的资金加上一项新技术，点燃了整整一代投资者的想象。"], ["职场", "Her pitch fired the imagination of everyone in the room.", "她的提案让全场人都兴奋起来。"], ["日常", "One documentary fired my imagination and I booked the ticket that night.", "一部纪录片点燃了我的想象，当晚我就订了票。"]], "alts": "capture the imagination（更常用，抓住想象） | spark / ignite interest（点燃兴趣） | set the imagination alight（文学化）", "cefr": "C1", "speak": [3, "描述气氛、创意时好用"], "write": [4, "财经评论里很常见"], "t": 201.5}, {"scene": 1, "head": "untrammeled", "ipa": "/ʌnˈtræmld/", "src": "I always make this point that the bubbles are around something new because the imagination is untrammeled. And it can go off in a flight of fancy.", "src_cn": "我一直强调这个点：泡沫总长在新东西上，因为想象力是不受约束的——它可以一路飘进幻想里。【商业 / 财经】", "gloss": "trammel 本义是“渔网、束缚物”（trammel net），untrammeled 就是“没被网住的、不受限制的”，比 unlimited 更书面，常修饰 imagination / freedom / growth。go off in a flight of fancy = 想入非非、一路飘走；flight 这里不是“飞行”，是“一段心绪的翱翔”。字幕里的 untrammed 是识别错误，正确拼写是 untrammeled（英式 untrammelled）。这两个词都是 C2 级书面词，但用在这儿一点不端着——他在解释人为什么会集体犯傻。这句在对话里的作用：给“泡沫长在新东西上”补上心理机制——不是人贪，是新东西没有上限可参照。", "examples": [["评论", "In a bubble, untrammeled optimism drowns out every note of caution.", "泡沫里，毫无约束的乐观会淹没所有谨慎的声音。"], ["管理", "Give a talented team untrammeled freedom and you get either genius or chaos.", "给一支有才华的团队毫无限制的自由，要么出天才，要么出混乱。"], ["日常", "My imagination went off in a flight of fancy and I planned a whole year abroad.", "我一时想入非非，把一整年的海外生活都规划好了。"]], "alts": "unfettered（不受束缚，最常用同义） | unchecked（未受遏制的，偏贬） | boundless（无边无际） | let your imagination run away with you（口语同义）", "cefr": "C2", "speak": [2, "书面词，听懂为主，口语少用"], "write": [5, "高级书面表达，评论与论文加分"], "t": 222.26}, {"scene": 1, "head": "prosaic", "ipa": "/proʊˈzeɪɪk/", "src": "You're never going to have a bubble in paper stocks or timber stocks. You know, it's too prosaic.", "src_cn": "纸业股、木材股永远炒不出泡沫——太“没想象力”了。【商业 / 财经】", "gloss": "prosaic 来自 prose（散文）：不是诗，所以“平淡、乏味、缺乏想象空间”，是精准的贬义——不是公司不好，而是故事讲不出“树长到天上”的估值。经济学里正好有句老话 trees don't grow to the sky（树不会长到天上），提醒均值回归；马克斯反手用它：正因为纸和木材有天花板，谁也编不出无限故事。语域偏书面，口语里说 boring、dull 更自然，但写评论、做分析时 prosaic 一个词就够狠。这句在对话里的作用：用最土的两个行业做反证，把“泡沫只长在新东西上”钉死。", "examples": [["财经", "Utilities are too prosaic to command a bubble valuation.", "公用事业太“没故事”了，撑不起泡沫估值。"], ["职场", "It was prosaic work — invoices, spreadsheets, follow-up calls — but it paid the rent.", "那活儿很乏味——发票、表格、回访电话——但能付房租。"], ["写作", "His prose is precise but prosaic; nothing in it surprises you.", "他的文字准确但平淡，没有一处让你意外。"]], "alts": "humdrum（乏味，口语） | workaday（日常平淡） | pedestrian（平庸，贬） | unglamorous（不光鲜）", "cefr": "C1", "speak": [2, "书面词，口语里换 boring 更自然"], "write": [5, "财经评论、文学评论的高分词"], "t": 235.82}, {"scene": 2, "head": "the irresistible trend", "ipa": "/ˌɪrɪˈzɪstəbl trend/", "src": "When the naive or hopeful investor takes the leap that the irresistible trend will produce sure profits, that's when you get into trouble.", "src_cn": "当一个天真或一厢情愿的投资者纵身一跳，认定这股不可阻挡的潮流必然带来确定的利润——麻烦就是从这儿开始的。【投资 / 认知】", "gloss": "irresistible = 挡不住的、无法抗拒的，常搭 trend / force / urge；注意它既可以是“力量太大挡不住”，也可以是“诱惑太大忍不住”。take the leap = 纵身一跃，本义是鼓起勇气做个大决定（take the leap and quit your job），这里带讽刺：他跳过了推理，直接假定“趋势＝利润”。naive or hopeful 这个并列很马克斯——不是蠢，是太想相信；sure profits 的 sure 是“必然的”，不是“确定的金额”。这句在对话里的作用：给整段“改变世界≠赚钱”加了一个因果注脚——错误不在技术判断，而在这“一跳”上。", "examples": [["商业", "Investors took the leap that 5G would produce sure profits; the capex came first.", "投资者想当然地认为 5G 必然带来利润，结果先到的是巨额资本开支。"], ["职场", "Don't take the leap that a bigger title means more influence.", "别想当然地以为头衔更大影响力就更大。"], ["日常", "She took the leap and moved abroad with no job lined up.", "她鼓起勇气搬去国外，工作都还没着落。"]], "alts": "jump to the conclusion（想当然下结论） | assume（直白） | an irresistible force（不可抗拒之力） | a sure thing（十拿九稳的事，口语）", "cefr": "C1", "speak": [3, "谈趋势、决策时带书面味"], "write": [5, "议论文批判“技术决定论”很好用"], "t": 283.6}, {"scene": 2, "head": "not the same thing", "ipa": "/nɑːt ðə seɪm θɪŋ/", "src": "Change the world and investors making money are not the same thing.", "src_cn": "改变世界，和投资者赚到钱，根本是两回事。【投资 / 认知】", "gloss": "“A and B are not the same thing” 是英文里最省力的拆解句式：别把两件常被捆在一起的事当成一件。这里主语是两个动作短语（change the world / investors making money），口语里就这么并排放，书面版会写成 Changing the world is not the same as making money for investors。他紧接着搬出巴菲特 2000 年前后的判断：互联网一定会大幅提高生产率，但不一定提高盈利能力——生产率是工程问题，利润是分配问题。语域中性，口语书面都能用，比 “A is not B” 更有强调意味。这句在对话里的作用：把“AI 一定行”这个前提拆成两个问题——世界会不会变，以及钱会不会进投资者口袋。", "examples": [["投资", "A great product and a great stock are not the same thing.", "好产品和好股票不是一回事。"], ["职场", "Working late and working well are not the same thing.", "加班和把活干好不是一回事。"], ["教育", "Covering the syllabus and learning something are not the same thing.", "讲完大纲和真的学到东西不是一回事。"]], "alts": "A is not the same as B（稍正式） | don't confuse A with B（别把 A 当 B） | related but distinct（相关但不同，学术）", "cefr": "B2", "speak": [4, "辩论、解释时的高频拆解句"], "write": [5, "议论文立论清晰"], "t": 297.14}, {"scene": 2, "head": "accrue", "ipa": "/əˈkruː/", "src": "But the question is, will it be more profitable? To whom will the savings accrue?", "src_cn": "但问题在于：它会更有利润吗？省下来的钱，最后归谁？【商业 / 财经】", "gloss": "accrue 本义是“（利息、收益、权利）逐渐累积并自然归属某人”，金融里最熟的说法是 interest accrues（利息累计）。to whom will the savings accrue = 省下来的钱最终落到谁手里（供应商、雇主，还是消费者）。这是分配问题，也是 AI 故事里最少被追问的一问：如果各家 AI 服务商打价格战，省下的钱可能全被客户拿走，谁的利润都没涨。他同一段里还顺手点了狂热期的两个错：假设今天的龙头明天还是龙头；因为落后者便宜就买。这句在对话里的作用：把 CNN 那句“AI 可能消灭一半入门级岗位”从技术话题翻转成“钱归谁”的经济学问题。", "examples": [["金融", "Interest accrues daily and is paid at maturity.", "利息按日累计，到期支付。"], ["商业", "Most of the gains from the merger accrued to shareholders, not to workers.", "并购的收益大多归了股东，而不是员工。"], ["职场", "The credit accrued to the team lead, though we all did the work.", "功劳记在了组长头上，虽然活是大家一起干的。"]], "alts": "go to（归谁，最口语） | end up with（最终落到） | be captured by（被谁拿走，经济学） | trickle down（涓滴效应）", "cefr": "C1", "speak": [2, "正式词，报告与面试可用"], "write": [5, "财经写作高频动词"], "t": 356.06}, {"scene": 2, "head": "lottery ticket mentality", "ipa": "/ˈlɑːtəri ˈtɪkɪt menˈtæləti/", "src": "People say, well, they have a low probability of success, but maybe a big payoff, so I should buy it. And that's what I call lottery ticket mentality.", "src_cn": "人们会说：成功率低，但万一回报很大呢，那就买吧。这就是我说的“彩票心态”。【投资 / 认知】", "gloss": "lottery ticket = 彩票；lottery ticket mentality 是马克斯自己贴的标签，指用“小概率、大回报”说服自己下注——亏了当买彩票，中了就翻身。他的补刀很狠：低成功率同时意味着高失败率（chances are good of unsuccess，他很爱这么生造词）。同一句里还带出 laggard（落后者）：龙头太贵就退而买便宜的落后者，本质上是同一张彩票；再往下是 binary bet / sink or swim（要么沉要么游）。___ mentality 这个结构很好用，前面换个词就是新标签。这句在对话里的作用：狂热期的第二个错误——不是选错公司，而是选错了理由。", "examples": [["投资", "Buying ten struggling startups because one might be the next Apple is lottery ticket mentality.", "因为其中一个可能是下一个苹果就买十家挣扎的初创公司，这就是彩票心态。"], ["求职", "Sending 200 identical applications is lottery ticket mentality; three tailored ones work better.", "海投 200 份一模一样的简历是彩票心态，三份量身定制的更管用。"], ["日常", "He treats dating like a lottery ticket — swipe enough and something will hit.", "他把约会当买彩票——多刷几个总会中一个。"]], "alts": "a punt（英式，赌一把） | a shot in the dark（瞎猜） | hope over analysis（希望压过分析） | 反义 a calculated bet（算过的下注）", "cefr": "C1", "speak": [4, "形容“搏一把”的心态很传神"], "write": [3, "偏口语，评论类可用"], "t": 432.72}, {"scene": 2, "head": "pure play", "ipa": "/ˌpjʊr ˈpleɪ/", "src": "Do you want to have a novel entrepreneurial startup, pure play, which has no revenues and no profits today, but could be a moonshot if it works?", "src_cn": "还是说，你想要一家纯业务的新创公司——今天没有营收也没有利润，但一旦成了，就是个“登月”级的回报？【投资 / 认知】", "gloss": "pure play（也写 pure-play）是金融术语：公司只做一件事、没有别的业务托底，赌的就是这一件事，对应他前面说的 nothing else going on。novel 在这里是“全新的、没先例的”；moonshot 来自肯尼迪的登月计划，硅谷借指“风险极高、成了回报极大”的赌注（Google X 就叫 moonshot factory）。注意层次：binary bet / sink or swim 说结果只有两种，pure play / moonshot 说标的很纯、赔率很高——同一枚硬币的两面。这句在对话里的作用：把“押新公司”这条路画像化，好跟下一句“老牌科技公司”对照。", "examples": [["投资", "It's a pure play on electric trucks — no other revenue to fall back on.", "这是纯电动卡车标的——没有别的收入兜底。"], ["科技", "Self-driving cars were a moonshot in 2015; by 2025 they were a product line.", "2015 年自动驾驶还是“登月计划”，到 2025 年已经成了一条产品线。"], ["职场", "Joining a pure play means a moonshot upside in exchange for a moonshot risk.", "加入一家纯业务公司，就是拿登月级的风险换登月级的上行空间。"]], "alts": "a pure-play company（财经写法） | all-in bet（全押） | a long shot（希望渺茫的一搏） | a Hail Mary（孤注一掷，美式体育）", "cefr": "C2", "speak": [2, "行业术语，圈内用"], "write": [4, "财经写作的精准表达"], "t": 477.12}, {"scene": 2, "head": "incremental", "ipa": "/ˌɪŋkrəˈmentl/", "src": "Or do you want to invest in a great tech company, which is already existing and making a lot of money, where AI could be incremental, but not life changing?", "src_cn": "还是说，你想投一家已经存在、已经很赚钱的伟大科技公司——AI 对它只是加一点分，不会改命？【投资 / 认知】", "gloss": "incremental 来自 increment（增量），意思是“一点一点加上去的、边际的”，和 transformative / revolutionary 相对：incremental improvement 是改良，不是革命。口语里 incremental, but not life changing 是一组极好用的对照——有加分，但不翻盘。注意它是形容词，别当“增加”的动词用（动词是 increase）。already existing 语法上有点冗余（existing 已含 already），口语为了强调就这么说。这句在对话里的作用：全片选择题的收口——pure play 的登月豪赌，还是老牌科技公司的渐进加分；最后一句 It's a choice. 把判断交回给听者。", "examples": [["商业", "So far most AI gains are incremental, not transformational.", "到目前为止，AI 带来的多数收益是增量式的，不是颠覆性的。"], ["职场", "The new software is an incremental improvement — faster, but not different.", "新软件是渐进改良——更快，但没本质不同。"], ["学习", "Progress in a language is incremental; you rarely notice the day it clicks.", "语言进步是一点点来的，你很难察觉“通了”的那一天。"]], "alts": "marginal（边际的，更小） | gradual（渐进的） | a nice-to-have（锦上添花） | 反义 transformative / life changing（改命的）", "cefr": "C1", "speak": [3, "谈改进幅度时很准确"], "write": [5, "雅思写作描述“渐进变化”的高分词"], "t": 485.04}, {"scene": 3, "head": "bring myself to", "ipa": "/brɪŋ maɪˈself tə/", "src": "And I've never been able to bring myself to buy Bitcoin either.", "src_cn": "我自己也一直没能说服自己去买比特币。【口语 / 习语】", "gloss": "bring oneself to do sth = 下得了手、说服自己去干一件心里抗拒的事；几乎总用在否定里（can't / couldn't / never been able to），语气比 refuse 软，带一点自嘲和无奈。字面是“把自己拖到那件事面前”，画面感很强——不是不想，是过不去自己那一关。它比 I don't want to 诚实：不是不想要，是要不起那个心理成本。这句在对话里的作用：William 用它把自己放进和马克斯同一个位置——我不是不看好才没买，是根本下不了手；先站到同一边，后面“那你现在怎么看”才问得动。", "examples": [["自嘲", "I still can't bring myself to delete his number.", "我还是下不了狠心把他的号码删了。"], ["职场", "I couldn't bring myself to tell her the proposal was dead.", "我实在开不了口告诉她方案已经黄了。"], ["消费", "She can't bring herself to sell the house her parents left her.", "父母留下的房子，她怎么也下不了决心卖。"]], "alts": "can't face doing sth(不敢面对、不想做) | can't stomach sth(受不了、咽不下) | be reluctant to(不愿，中性克制)", "cefr": "C1", "speak": [4, "犹豫、下不了决心时最地道的一句"], "write": [3, "偏口语，记叙文里可用"], "t": 530.26}, {"scene": 3, "head": "intrinsic value", "ipa": "/ɪnˈtrɪnzɪk ˈvæljuː/", "src": "And what the value investor does is you look at a situation, whether it's a stock, a company, a bond, a building, whatever it might be, and you try to figure out its intrinsic value. And then you see how the price today compares to that intrinsic value. And intrinsic value invariably comes from the fact that it can make money, that it can be profitable and produce cash flow.", "src_cn": "价值投资者做的事，是看一个标的——股票、公司、债券、楼，什么都行——算出它的内在价值，再拿今天的价格跟它对一对。而内在价值永远来自一个事实：它能赚钱、能盈利、能产生现金流。【商业 / 财经】", "gloss": "intrinsic 是“事物本身固有的”，与 extrinsic（外在的）相对；intrinsic value 是估值的地基——不看别人肯出多少钱，只看这东西自己能生出多少钱，方法就是把未来能收的现金流折回今天。他随即用一栋楼演示这套算法：年赚 100 万的楼，他要价 1200 万（对应 8% 回报），买方只肯出 800 万（要 12%，因为风险更高），最后谈到 1100 万（9%，但租金会涨）——所以估值给的是一个区间，“we're talking in a range centered around the value”，不是一个点。这句在对话里的作用：先把“价值＝现金流”这条标准立住，后面说黄金、比特币、石油“没有内在价值”才有依据，否则只是观点对观点。", "examples": [["投研", "Strip out the story and ask what the intrinsic value actually is.", "把故事剥掉，只问内在价值到底是多少。"], ["职场", "Her intrinsic value to the team isn't captured by her title.", "她对团队的内在价值，一个头衔概括不了。"], ["日常", "That watch has sentimental value, not intrinsic value.", "那块表是情感价值，不是内在价值。"]], "alts": "fair value(公允价值，市场口径) | fundamental value(基本面价值) | book value(账面价值，会计口径)", "cefr": "C1", "speak": [3, "财经话题用；日常聊“值不值”也能借"], "write": [5, "经济类写作、评论高频"], "t": 560.04}, {"scene": 3, "head": "what the market will bear", "ipa": "/wʌt ðə ˈmɑːrkɪt wɪl ber/", "src": "And I always talk about oil. Oil, as I recall, was $147 a barrel in June or July of '07, and then $35 a barrel in January. Nothing changed about oil. It was still black. It still made the lights go. ... Oil doesn't have an intrinsic value. And all these assets, all they're worth, their price is what the market will bear.", "src_cn": "我老拿石油举例。我记得 07 年 6、7 月一桶 147 美元，到了（次年）1 月只剩 35 美元。油本身什么都没变：它还是黑的，还是能把灯点亮。……石油没有内在价值；这类资产的全部价值，就是市场愿意出的那个价。【商业 / 习语】", "gloss": "bear 在这里是“承受、肯接受”；what the market will bear = 市场能承受、愿意付的最高价，定价课上常说 charge what the market will bear（能要多少要多少）。它描述的是买方的支付意愿，不含半点“应得”的意思——这正是马克斯要的口径：没有现金流的资产，价格里没有锚，只有共识。石油那段是全片最硬的证据：油还是黑的、灯还亮着、我们消耗它的速度仍快过发现它的速度，基本面什么都没变，价格却在半年多里从 147 掉到 35，跌掉四分之三。这句在对话里的作用：把“内在价值”和“市场愿付价”并排放，用石油说明一件事——不产生现金流的资产，涨跌只反映情绪，不反映价值。", "examples": [["定价", "Ticket prices are set at what the market will bear, not at cost.", "票价按市场能承受的来定，不按成本定。"], ["房产", "In that neighbourhood, sellers charge whatever the market will bear.", "那一片的卖家就是能要多少要多少。"], ["投资", "Without cash flow, price is just what the market will bear on the day.", "没有现金流，价格就只是当天市场愿意给的数。"]], "alts": "what the market will pay(市场肯付的价) | the going rate(行价) | market clearing price(出清价，学术腔)", "cefr": "C1", "speak": [3, "商业、定价语境很地道"], "write": [5, "经济评论好用"], "t": 621.46}, {"scene": 3, "head": "a store of value", "ipa": "/ə stɔːr əv ˈvæljuː/", "src": "You can invest in it because you think it'll be a store of value because it always has. But you can't invest in it analytically on the basis of something called intrinsic value.", "src_cn": "你可以因为相信它是“价值储藏”而买它——毕竟它一直如此；但你不能拿“内在价值”这个理由，用分析的方式投它。【商业 / 财经】", "gloss": "store of value 是“价值储藏手段”：通胀、动荡、货币贬值时能把购买力存住的东西，黄金、现金、房产、国债都常被这样描述；store 这里是名词“储藏”，不是“商店”。这句话的杀伤力在 because it always has——理由不是“它有价值”，而是“它过去一直有价值”，这是归纳，不是分析。他前面一口气排了三种买法：出于迷信（out of superstition）、赌它会涨、相信它能储值；三种都说得通，但没有一种经得起现金流这道检验。这句在对话里的作用：把“信黄金”拆成三种可以摆到桌面上讨论的动机，再用一句收口——投资可以凭信仰，但不能叫分析。", "examples": [["投研", "Gold is bought as a store of value, not as a business.", "买黄金买的是储值，不是一门生意。"], ["宏观", "When inflation spikes, people run to whatever store of value they trust.", "通胀一上来，大家就涌向自己信得过的储值工具。"], ["生活", "A house is shelter first, a store of value second.", "房子首先是住处，其次才是储值手段。"]], "alts": "safe haven(避风港) | hedge against inflation(抗通胀的对冲) | preserve capital(保住本金)", "cefr": "C1", "speak": [3, "聊黄金、通胀时用得上"], "write": [5, "财经写作的核心概念"], "t": 670.68}, {"scene": 3, "head": "lackluster", "ipa": "/ˈlækˌlʌstər/", "src": "And if you bought gold at the end of 2010, I think you've had a 7.7% annual return since then. And if you bought the S&P at the same time, you've had a 12.7% rate of return. So it's not that gold is a disaster, but you shouldn't be distracted by the gains of the last month. It's been a lackluster investment.", "src_cn": "如果你 2010 年底买黄金，到现在年化大约 7.7%；同一时间买标普，年化 12.7%。所以黄金不算灾难，但你也不该被这一个月的涨幅带跑——它一直是个不温不火的投资。【商业 / 财经】", "gloss": "lackluster = 平淡、没亮点、提不起劲的（luster 是“光泽”，lack 是“缺”，字面就是“没光”）；形容业绩、表现、反响、销量都行，比 bad 轻，比 mediocre 更强调“没劲、没起色”。这里用的是欲抑先扬：先说 not a disaster（承认你赚了），再落 lackluster（但跑输了），一句话把“黄金神话”按回数据。他没说黄金会崩，只说“别被这一个月的涨幅带偏”——这是他惯有的分寸。这句在对话里的作用：接住 William 那句“一年前买黄金的人赚翻了”，用十五年的年化把短期涨幅和长期回报分开，让“赚了钱”和“值不值得配”变成两个问题。", "examples": [["业绩", "The company reported lackluster sales for a third straight quarter.", "公司连续第三个季度销售平平。"], ["影视", "The sequel got lackluster reviews but still made money.", "续集口碑平平，但照样赚钱。"], ["个人", "I had a lackluster semester — nothing failed, nothing shone.", "我这学期不温不火——没挂科，也没出彩。"]], "alts": "underwhelming(低于预期) | mediocre(平庸) | pedestrian(平淡乏味，更书面) | muted(不响亮的、温和的)", "cefr": "C1", "speak": [4, "评价成绩、表现很实用"], "write": [5, "商业评论常用"], "t": 696.14}, {"scene": 4, "head": "fixed income", "ipa": "/fɪkst ˈɪnkʌm/", "src": "The world calls them debt or fixed income or bonds or notes or loans, but they all fall under the same heading. And they're all instruments where you give somebody your money, they rent it from you, and they promise to pay you interest every six months and then give you your money back at the end. ... And it's called fixed income because the outcome is fixed.", "src_cn": "世人管它们叫债务、固定收益、债券、票据或者贷款，其实都归在同一类：你把钱给别人，他向你“租”这笔钱，承诺每半年付一次利息，到期把本金还你。它叫 fixed income，因为结果是固定的。【商业 / 财经】", "gloss": "fixed income 直译“固定收入”，指债券这一类资产：回报在你买入时就大致写死在合同里，和股票（equity，结果不固定）正好相对。马克斯特意把它改叫 lending assets——“借出去的钱”，一句话点破本质：你在放贷，不是在“买一个产品”。rent it from you 这个动词很妙：钱是租出去的，利息就是租金；而租客会不会赖账，才是你真正的风险。顺带一个数字：这一段里他给高收益债的收益率是 7% 左右——够不上股票的想象空间，胜在写进了合同。这句在对话里的作用：先把高收益债从“一类基金”还原成“一份借贷合同”，后面“只有一个变量”才顺理成章。", "examples": [["配置", "Retirees often shift into fixed income as they approach retirement.", "临近退休的人常把仓位转向固定收益。"], ["市场", "Fixed income sold off hard when yields jumped.", "收益率一跳，固定收益就被大举抛售。"], ["口语", "He calls bonds \"lending assets\" — you're the landlord of your own money.", "他管债券叫“放贷资产”——你是自己那笔钱的房东。"]], "alts": "debt(债务，最泛) | credit(信贷，强调信用风险) | bonds / notes(债券、票据，具体品种)", "cefr": "C1", "speak": [3, "财经话题的基础词"], "write": [5, "经济类写作必备"], "t": 782.04}, {"scene": 4, "head": "keep the promise", "ipa": "/kiːp ðə ˈprɑːmɪs/", "src": "Once you've bought it and the interest rate is set and the price at maturity is set, you've paid a fixed price, there's only one moving piece, which is the probability that they'll keep the promise of interest and principal. And it's the job of the credit analyst to assess that. And it's a fairly arcane thing.", "src_cn": "一旦你买下它，利率定了、到期价也定了、价钱也付死了，整个等式里就只剩一个变量：对方“守约”——按时付息、到期还本——的概率。评估这个概率是信贷分析员的工作，而这件事相当晦涩。【商业 / 财经】", "gloss": "keep the promise 就是“守约、兑现承诺”，比 fulfill the contract 更有人情味，也常见于政治和婚姻话题（keep a promise to sb）。马克斯用一句大白话把“违约风险”翻译了出来：他们还不还得上？only one moving piece 是“整条等式里只剩一个会动的部件”，其余全被合同锁死——这就是固定收益和股票的根本区别。句尾的 arcane = 晦涩、只有行内人才懂的（常形容规则、术语、仪式），这里带自嘲：信贷分析不好玩，跟“我喜欢他家汉堡所以买他家债”是两码事。这句在对话里的作用：把“高收益债 7%”从诱人的数字还原成一道概率题——7% 不神秘，神秘的是那一点点违约概率该怎么估。", "examples": [["合同", "The whole deal hinges on whether they keep the promise on delivery dates.", "整笔生意就看他们能不能守住交货期的承诺。"], ["职场", "He kept the promise he made in the interview — and got promoted.", "面试时许的诺他真做到了，后来升了职。"], ["社会", "Voters are tired of promises nobody keeps.", "选民厌倦了没人兑现的承诺。"]], "alts": "honor a commitment(履约，正式) | make good on sth(兑现，地道) | deliver on a promise(落实承诺) | default(违约，反面)", "cefr": "B2", "speak": [4, "日常也常用，不只金融"], "write": [4, "记叙、议论都行"], "t": 822.34}, {"scene": 4, "head": "above average return", "ipa": "/əˈbʌv ˈævərɪdʒ rɪˈtɜːrn/", "src": "In most areas, the amateur should go into funds or ETFs or some managed product. ... It's very easy to get an average return. It's very hard to get an above average return. But if you're content with an average return, you can get managed products at a relatively low cost and have a high probability of getting an average return. ... High-yield bonds yield around seven.", "src_cn": "在多数领域，业余者就该去买基金、ETF 这类有人管理的产品。……拿到平均回报很容易，拿到高于平均的回报非常难；可如果你满足于平均，就能用成本不高的产品，大概率把平均拿到手。……高收益债现在收益约 7%。【商业 / 财经】", "gloss": "average / above average 是投资里最诚实的二分法：指数基金和 managed product 卖的是“平均值”，超额回报要靠真本事，而且多数人做不到——写作里就是 beat the market / outperform the benchmark。他前面刚引过 Charlie Munger 一句半开玩笑的话：it's not easy——觉得容易，本身就是蠢。所以这不是瞧不起散户，是承认分工：你买的是别人的专业，代价是只拿得到平均。7% 这个数也被他这样“降级”了——不是发财的机会，是一个可以接受的基准。这句在对话里的作用：回答 William 那个很实在的问题——普通人想在担忧的市场里拿到股票级别的回报，到底该怎么办；答案不是更聪明，而是更便宜、更老实。", "examples": [["学业", "Most students can reach an average score; above-average takes something else.", "多数人能考到平均分，想高于平均得另下功夫。"], ["职场", "Being above average at one narrow thing beats being average at ten.", "在一个窄领域做到高于平均，胜过硬凑十个平均。"], ["投资", "Index funds just sell you the average, cheaply.", "指数基金卖给你的就是那个平均值，而且便宜。"]], "alts": "beat the market(跑赢大盘) | outpace the benchmark(超越基准，书面) | excess return(超额收益，术语) | run-of-the-mill(平平无奇)", "cefr": "B2", "speak": [4, "评价人、评价业绩都能用"], "write": [5, "essay 里好用"], "t": 858.92}, {"scene": 4, "head": "even keel", "ipa": "/ˈiːvn kiːl/", "src": "You have to keep an even keel. ... If you let your emotions run away with you, if you buy when things get exciting, which usually means when prices are high, and you sell when things get depressing, which usually means prices are low, it's obviously going to be very counterproductive. So I think the even keel is essential.", "src_cn": "你必须保持平稳。……你要是任由情绪带着走——兴奋时买进（而兴奋通常意味着价格已经很高），沮丧时卖出（而沮丧通常意味着价格已经很低）——结果一定适得其反。所以我说，心态平稳是根本。【口语 / 习语】", "gloss": "keel 是船的“龙骨”，on an even keel 本指船不侧倾，引申为情绪、局面“稳稳的、不忽上忽下”；keep / lose one's even keel 都能说。他先点破一个语言现象：最难的问题都以 how 开头——“该做什么”说得清，“怎么做”说不清。William 在这一问里塞了两句引文：Dimson 的 risk means more things can happen than will happen，和 Peter Bernstein 的 we walk every day into the great unknown，把不确定性从数据问题翻成了心理问题。他给的答案其实只有一条：别在兴奋时买，别在沮丧时卖。这句在对话里的作用：这是全片的心态枢纽，后面“坐着别动”“别瞎折腾”都是从这根龙骨上长出来的。", "examples": [["职场", "She kept an even keel through two rounds of layoffs.", "两轮裁员里她一直稳得住。"], ["市场", "The fund's edge is temperament — an even keel when everyone else panics.", "这只基金的优势是性情——别人恐慌时它稳得住。"], ["生活", "Bad news rarely knocks him off an even keel.", "坏消息很少能让他失衡。"]], "alts": "keep one's cool(沉住气，口语) | stay level-headed(头脑清醒) | equanimity(心境平和，书面高级) | lose one's balance(失衡)", "cefr": "C1", "speak": [4, "夸人稳、劝人稳都好用"], "write": [4, "议论、人物描写"], "t": 967.74}, {"scene": 4, "head": "gravy train", "ipa": "/ˈɡreɪvi treɪn/", "src": "And the most important thing for investors is to get on that gravy train and stay on it. Invest, invest early, invest a lot, and don't tamper with it.", "src_cn": "对投资者来说最重要的事，是搭上那趟顺风车，然后一直待在上面：投，早投，多投，然后别去乱动它。【口语 / 习语】", "gloss": "gravy train 是 19 世纪美国铁路俚语：gravy 指“白来的肉汁、额外的好处”，gravy train 就是“钱多事少、白吃白喝的好差事”，后来泛指源源不断的好处；get on the gravy train 常带“挤上车分一杯羹”的意味，这里他是褒义——经济增长和企业盈利就是那趟车，他前一句把道理讲透了：it works over time because economies grow and companies improve their profitability。tamper with = 擅自乱动、动手脚（tamper with evidence / the figures），比 change 重，含“不该动却动了”。这一整段他还有一句更妙的：Don't just do something, sit there.——把老话 Don't just sit there, do something（别干坐着，动手啊）整句反过来。这句在对话里的作用：把“长期投资”从理念压成三个动作——上车、待着、别动，也让前面“情绪要稳”有了具体的落点。", "examples": [["职场", "He got on the gravy train early and rode the boom for a decade.", "他早早搭上这趟顺风车，吃了十年红利。"], ["投资", "Buy, hold, and don't tamper with the portfolio.", "买入、持有，别去动那个组合。"], ["规则", "Someone tampered with the figures before the audit.", "审计前有人动了数字。"]], "alts": "ride the wave(顺势而上) | get in on the ground floor(抢到最早期) | leave sth alone(别碰它) | meddle with(瞎掺和，贬义)", "cefr": "C1", "speak": [4, "聊机会、红利很地道"], "write": [3, "口语味重"], "t": 1038.56}, {"scene": 4, "head": "probability distribution", "ipa": "/ˌprɑːbəˈbɪləti ˌdɪstrɪˈbjuːʃn/", "src": "The future is not a set single thing that if you're smart enough, you can figure out what it's going to be and it's going to materialize and make you right. It's a probability distribution. It's a range of possibilities in each thing, whether it's GDP growth next year or inflation next year. ... Only one thing will happen, but many things can. ... And so I think that humility is a great way to stay out of trouble.", "src_cn": "未来不是一件定死的事——聪明到一定程度就能算准它、然后如期发生、证明你对。未来是一个概率分布，是每一件事上的一组可能性，明年的 GDP、明年的通胀，都是如此。……最终只会发生一件，但可能发生的有很多。所以我认为，谦逊是远离麻烦的好办法。【商业 / 财经】", "gloss": "probability distribution 是统计说法：答案不是“一个数”，而是一张“每个结果各有多大可能”的表。这和他最爱的 Dimson 那句同源——risk means more things can happen than will happen；他还自陈“I'm not a futurist”，不相信自己的愿景比别人更准。修辞上靠一个干净的对句：only one thing will happen, but many things can——会发生一件，可能发生很多件。humility 在这里不是美德口号，而是操作纪律：除非你真有极少数人才有的专长，否则别把重注押在一个自己认定的结局上。这句在对话里的作用：把“怎么面对不确定性”落到唯一可执行的忠告上——不要形成确定性。", "examples": [["决策", "Think in a probability distribution, not in a single forecast.", "用概率分布来想，别用一个预测来想。"], ["判断", "Health outcomes are a distribution, not a verdict.", "健康结果是一张分布，不是一个判决。"], ["职场", "Humility is a great way to stay out of trouble in a new job.", "在新岗位上，谦逊是远离麻烦的好办法。"]], "alts": "range of outcomes(结果区间) | odds / likelihood(可能性) | spread of scenarios(情景谱) | certainty(确定性，反面)", "cefr": "C1", "speak": [3, "要一点背景，聊决策时很亮"], "write": [5, "essay 论证不确定性的硬货"], "t": 1149.92}, {"scene": 4, "head": "live your life in your own way", "ipa": "/lɪv jɔːr laɪf ɪn jɔːr oʊn weɪ/", "src": "The greatest saying that I always use when I give advice to young people is from the writer Christopher Morley, who said, there is only one success, to be able to live your life in your own way. Now, the hard part is figuring out what your way is.", "src_cn": "我给年轻人建议时最常引的一句话，出自作家 Christopher Morley：成功只有一种——能按自己的方式过完这一生。难就难在，搞清楚“你的方式”到底是什么。【习语 / 人生】", "gloss": "这是全片的落点。他先借 Charlie Munger 的定义把反面立起来：a maniac 就是“只在乎埋头干活、赚钱的人”，然后补一句最俗也最真的话——nobody on their deathbed ever said, I wish I worked more（没人临终会后悔自己活干少了）。in your own way 是地道搭配（go your own way / do it your way / on your own terms），重点在“方式”，不在“独自”。他还留了一个诚实的尾巴：the hard part is figuring out what your way is——人会变，四十年前的他描述不出今天的自己。这句在对话里的作用：回答“要拼事业还是要生活”这个假二选一——先想清楚自己要什么，再谈时间怎么分；这也是他写备忘录、不做个股、不管一大帮下属那套安排的说明书。", "examples": [["人生", "My father never chased titles — he lived his life in his own way.", "我爸从不追头衔——他按自己的方式过了一辈子。"], ["职场", "You can be successful on paper and still not be living your life in your own way.", "纸面上很成功，也可能并没在过自己的日子。"], ["演讲", "There is only one success: to be able to live your life in your own way.", "成功只有一种：能按自己的方式生活。"]], "alts": "go your own way(走自己的路) | march to your own drummer(我行我素，习语) | on your own terms(按自己的条件来)", "cefr": "B2", "speak": [4, "谈人生选择、毕业致辞常用"], "write": [4, "议论、演讲收尾句"], "t": 1354.26}], "coverHtml": "<div class=\"cover\"><div class=\"kick\">W I L L I A M   G R E E N   ×   H O W A R D   M A R K S</div><h1>霍华德·马克斯：现在像是 1999</h1><div class=\"cmeta\"><b>24 分 40 秒</b><span class=\"sp\"></span><b>4 场</b><span class=\"sp\"></span><b>24 张词卡</b><span class=\"sp\"></span><b>279 句</b></div><div class=\"chips\"><a href=\"#sc1\"><b>S1</b>最像的不是 2007，是 …</a><a href=\"#sc2\"><b>S2</b>改变世界，不等于让投资者赚…</a><a href=\"#sc3\"><b>S3</b>黄金、比特币，与&quot;没有现金…</a><a href=\"#sc4\"><b>S4</b>信贷、不确定性与&quot;坐着别动…</a></div><div class=\"lead\"><div class=\"sec-h\">这期在讲什么</div><p>2026 年 10 月 22 日，William Green 在自己的播客《Richer, Wiser, Happier》里请来霍华德·马克斯（Oaktree 联席董事长、写了 35 年投资备忘录的人）。整期只有一个问题：<b>今天的 AI 狂热，像不像 1999 年？</b></p><p>马克斯的回答很讲究分寸：<b>&quot;像，但是 in kind, not in degree&quot;——性质像，程度不一定像</b>。1999 年是&quot;一项新技术 + 没人算得清怎么赚钱&quot;，今天也一样；区别在于，当年人们至少说得清互联网怎么变成生意（电商），今天却很少有人能说清 AI 怎么变成利润。</p><p>所以他给出两个判断：一，<b>AI 会改变世界，但&quot;改变世界&quot;和&quot;投资者赚到钱&quot;是两件事</b>；二，<b>狂热期最容易犯的两个错</b>——以为今天的龙头永远是龙头，以及专挑便宜的落后者买（&quot;买彩票心态&quot;）。</p></div><div class=\"sec-h\">重点</div><div class=\"hl\"><div class=\"it\"><div class=\"k\">一句话结论</div><div class=\"v\">&quot;最强的比较是 1998–99–2000 的互联网泡沫——in kind, not in degree（性质像，程度不一定）。&quot;</div></div><div class=\"it\"><div class=\"k\">为什么像</div><div class=\"v\">泡沫总是长在&quot;新东西&quot;上：想象力没有边界，才会出现&quot;树能长到天上&quot;的错觉。纸、木材这种老实行业长不出泡沫。</div></div><div class=\"it\"><div class=\"k\">关键区别</div><div class=\"v\">1999 年人们至少说得出&quot;互联网怎么赚钱&quot;（电商）；今天说得出&quot;AI 怎么赚钱&quot;的人很少。</div></div><div class=\"it\"><div class=\"k\">最狠的一句</div><div class=\"v\">&quot;Change the world and investors making money are not the same thing.&quot;——改变世界，和投资者赚钱，不是一回事。</div></div><div class=\"it\"><div class=\"k\">狂热期的两个错</div><div class=\"v\">① 假设今天的龙头明天还是龙头；② 因为便宜就买落后者——那是买彩票，不是投资。</div></div><div class=\"it\"><div class=\"k\">黄金与比特币</div><div class=\"v\">没有现金流，就没有内在价值，只能靠&quot;下一个人愿意出更高价&quot;。他给了数据：2010 年底买黄金，年化 7.7%，同期标普 12.7%。</div></div><div class=\"it\"><div class=\"k\">信贷的看法</div><div class=\"v\">高收益债收益率约 7%，但只有一件事会变：对方还不还得上。业余者别自己挑债，买基金/ETF。</div></div><div class=\"it\"><div class=\"k\">心态</div><div class=\"v\">&quot;Don&#x27;t just do something, sit there.&quot;——别急着做点什么，坐着就好；未来是概率分布，不是单一结局。</div></div></div>"};var DATA_TITLE='霍华德·马克斯：现在像是 1999';</script><script>
+(function(){
+var D=DATA, A=document.getElementById('au'), T=document.getElementById('tabs'),
+    views=['read','cards','gold','gloss','notes'], cur='read';
+var pos=+(localStorage.getItem('rd_pos')||0), tabSaved=localStorage.getItem('rd_tab');
+
+/* ---------- 工具 ---------- */
+function mmss(s){s=Math.max(0,+s||0);var m=Math.floor(s/60),x=Math.floor(s%60);
+  return (m<10?'0':'')+m+':'+(x<10?'0':'')+x;}
+function fmtNote(n){return n}
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+/* ---------- 播放器 ---------- */
+function setBar(){var p=0;if(A.duration)p=A.currentTime/A.duration*100;
+  var pg=document.getElementById('prog');if(pg)pg.style.width=p+'%';
+  document.querySelector('.pbar i').style.width=p+'%';
+  document.getElementById('pt').textContent=mmss(A.currentTime)+' / '+mmss(A.duration||D.dur);}
+A.addEventListener('timeupdate',function(){setBar();markActive();save('rd_pos',A.currentTime)});
+A.addEventListener('loadedmetadata',setBar);
+document.querySelector('.pbtn.go').addEventListener('click',function(){
+  if(A.paused){A.play()}else{A.pause()}});
+A.addEventListener('play',function(){document.querySelector('.pbtn.go').textContent='❚❚'});
+A.addEventListener('pause',function(){document.querySelector('.pbtn.go').textContent='▶'});
+document.querySelectorAll('.pbtn.s').forEach(function(b){
+  b.addEventListener('click',function(){
+    var d=b.dataset.d;
+    if(d==='m'){A.currentTime=Math.max(0,A.currentTime-5)}
+    else if(d==='p'){A.currentTime=Math.min(A.duration||9e9,A.currentTime+5)}
+    else if(d==='sp'){var r=[1,1.25,1.5,0.75][(+b.dataset.i+1)%4];b.dataset.i=(+b.dataset.i+1)%4;
+      A.playbackRate=r;b.textContent=r+'×'} });
+});
+document.querySelector('.pbar').addEventListener('click',function(ev){
+  var r=this.getBoundingClientRect();var ratio=(ev.clientX-r.left)/r.width;
+  if(A.duration)A.currentTime=ratio*A.duration;});
+
+var loopT=null, shadow=false, curStart=0;
+document.getElementById('shMode').addEventListener('click',function(){
+  shadow=!shadow;this.classList.toggle('on',shadow);
+});
+function playAt(t,end){
+  curStart=Math.max(0,+(t||0));
+  if(loopT){clearInterval(loopT);loopT=null}
+  A.currentTime=Math.max(0,+(t||0));
+  A.play();
+  if(end&&end>t){
+    loopT=setInterval(function(){
+      if(A.paused){clearInterval(loopT);loopT=null;return}
+      if(A.currentTime>=end){
+        if(shadow){A.currentTime=curStart}
+        else{clearInterval(loopT);loopT=null;A.pause();
+          document.querySelector('.pbtn.go').textContent='▶'}
+      }
+    },120);
+  }
+}
+window.playAt=playAt;
+
+/* ---------- 标签页 ---------- */
+function setTab(v){
+  cur=v;save('rd_tab',v);
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.tab===v)});
+  views.forEach(function(x){document.getElementById('v-'+x).classList.toggle('hide',x!==v)});
+  window.scrollTo({top:0,behavior:'instant'});
+}
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab)})});
+
+/* ---------- 逐句：渲染 ---------- */
+var SC=D.scenes, lines=D.sentences.map(function(s){
+  return '<div class="line" data-i="'+s.i+'" data-t="'+s.t+'">'
+   +'<button class="lt" data-t="'+s.t+'">'+mmss(s.t)+'</button>'
+   +'<div class="lb"><div class="t1">'+esc(s.s)+'</div>'
+   +(s.cn?'<div class="t2">'+md(s.cn)+'</div>':'')
+   +(s.z?'<div class="zz">'+esc(s.z)+'</div>':'')
+   +'</div><button class="ln-btn" data-t="'+s.t+'">✎</button></div>';
+});
+function esc(t){return (t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function md(t){return esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')}
+var o=[];
+SC.forEach(function(sc){
+  o.push('<div class="scene"><div class="no">SCENE '+sc.idx+'</div><h2>'+esc(sc.title)+'</h2>'
+   +'<div class="st">'+esc(sc.en_title||'')+(sc.en_title?' · ':'')+sc.range[0]+' – '+sc.range[1]+'</div>');
+  if(sc.points&&sc.points.length){o.push('<ul class="pts">');
+    sc.points.forEach(function(p){o.push('<li>'+esc(p)+'</li>')});o.push('</ul>')}
+  if(sc.audio){o.push('<div style="margin:8px 0 4px"><a class="sc" href="'+sc.audio+'" target="_blank">▶ 本场音频 '+mmss(sc.range[0]||0)+' – '+mmss(sc.range[1]||0)+'</a></div>')}
+  lines.filter(function(){return true});
+  o.push('</div>');
+});
+/* 逐句按场景切分渲染（保持顺序） */
+(function(){
+  var html=[D.coverHtml], idx=0;
+  SC.forEach(function(sc){
+    html.push('<div class="scene" id="sc'+sc.idx+'"><div class="no">SCENE '+sc.idx+'</div><h2>'+esc(sc.title)+'</h2>'
+      +'<div class="st">'+esc(sc.en_title||'')+(sc.en_title?' · ':'')+mmss(sc.range[0])+' – '+mmss(sc.range[1])+'</div>');
+    if(sc.points&&sc.points.length){
+      html.push('<ul class="pts">');
+      sc.points.forEach(function(p){html.push('<li>'+esc(p)+'</li>')});
+      html.push('</ul>');
+    }
+    if(sc.audio){html.push('<div style="margin:8px 0 3px"><a class="sc" href="'+sc.audio+'" target="_blank">▶ 本场音频 · '+mmss(sc.range[0])+'–'+mmss(sc.range[1])+'</a></div>')}
+    D.sentences.forEach(function(s){
+      if(s.t>=sc.range[0]&&s.t<sc.range[1]){html.push(lineHTML(s))}
+    });
+    html.push('</div>');
+  });
+  document.getElementById('v-read').innerHTML=html.join('');
+})();
+function lineHTML(s){
+  return '<div class="line" data-i="'+s.i+'">'
+   +'<button class="lt" data-t="'+s.t+'">'+mmss(s.t)+'</button>'
+   +'<div class="lb"><div class="t1">'+esc(s.s)+'</div>'
+   +(s.cn?'<div class="t2">'+md(s.cn)+'</div>':'')
+   +(s.z?'<div class="zz">'+esc(s.z)+'</div>':'')
+   +'</div><button class="ln-btn" data-t="'+s.t+'">✎</button></div>';
+}
+
+/* ---------- 词卡 ---------- */
+(function(){
+  var h=[];
+  D.cards.forEach(function(c){
+    h.push('<div class="card" data-t="'+(c.t||0)+'">'
+     +'<div class="hd"><span class="h">'+esc(c.head)+'</span>'
+     +(c.ipa?'<span class="ipa">'+esc(c.ipa)+'</span>':'')
+     +'<button class="go" data-t="'+(c.t||0)+'"><i class="tri"></i>听这句</button></div>'
+     +'<div class="src">'+esc(c.src)+'</div><div class="cn">'+md(c.src_cn)+'</div>'
+     +'<div class="gl">'+md(c.gloss)+'</div>');
+    if(c.examples&&c.examples.length){
+      h.push('<ul class="ex">');
+      c.examples.forEach(function(x){
+        h.push('<li><span class="l">'+esc(x[0])+'</span><span class="en">'+esc(x[1])+'</span>'
+          +'<span class="z">'+md(x[2])+'</span></li>');
+      });
+      h.push('</ul>');
+    }
+    h.push('<div class="ft">');
+    if(c.cefr)h.push('<span class="chip">'+esc(c.cefr)+'</span>');
+    if(c.alts)h.push('<div class="alts"><b>近义</b>'+esc(c.alts).replace(/\|/g,' · ')+'</div>');
+    if(c.speak&&c.speak[0])h.push('<span class="chip a">口语 '+c.speak[0]+'/5</span>');
+    if(c.write&&c.write[0])h.push('<span class="chip a">写作 '+c.write[0]+'/5</span>');
+    h.push('</div></div>');
+  });
+  document.getElementById('v-cards').innerHTML=h.join('');
+})();
+
+/* ---------- 金句 ---------- */
+(function(){
+  var h=['<div class="sec-h">全片金句 · '+D.golden.length+'</div>'];
+  D.golden.forEach(function(g,i){
+    var t=(g[2]!=null)?g[2]:null;
+    h.push('<figure class="gq">'
+      +'<div class="gno">'+('0'+(i+1)).slice(-2)+'</div>'
+      +'<blockquote class="gq-en">“'+esc(g[0])+'”</blockquote>'
+      +'<div class="gq-cn">'+md(g[1])+'</div>'
+      +(t!=null?'<button class="gq-btn" data-t="'+t+'"><i class="tri"></i>听这句</button>':'')
+      +'</figure>');
+  });
+  document.getElementById('v-gold').innerHTML=h.join('')||'<div class="empty">暂无</div>';
+})();
+
+/* ---------- 词库 ---------- */
+(function(){
+  if(!D.glossary){document.getElementById('v-gloss').innerHTML='<div class="empty">暂无</div>';return}
+  var h=[];
+  D.glossary.forEach(function(g){
+    h.push('<div class="sec-h">'+esc(g[0])+'</div>');
+    g[1].forEach(function(x){h.push('<div class="term"><div class="k en">'+esc(x[0])+'</div><div class="v">'+esc(x[1])+'</div></div>')});
+  });
+  document.getElementById('v-gloss').innerHTML=h.join('');
+})();
+
+/* ---------- 笔记 ---------- */
+var NOTES=[];
+try{NOTES=JSON.parse(localStorage.getItem('rd_notes')||'[]')}catch(e){NOTES=[]}
+function renderNotes(){
+  var v=document.getElementById('v-notes');
+  var nn=document.getElementById('noteN');
+  if(nn)nn.textContent=NOTES.length;
+  var head='<div class="notehead">'
+    +'<div class="sec-h" style="margin:0;flex:1">我的笔记 · '+NOTES.length+' 条</div>'
+    +'<button class="nbtn" id="btnAdd">＋ 记一条</button>'
+    +(NOTES.length?'<button class="nbtn" id="btnExp">导出</button>':'')+'</div>';
+  if(!NOTES.length){v.innerHTML=head+'<div class="empty">还没有笔记。点句子右边的 ✎ 记一条。</div>';return}
+  NOTES.sort(function(a,b){return a.t-b.t});
+  v.innerHTML=head+NOTES.map(function(n,i){
+    return '<div class="note"><div class="nt"><span class="lt" data-note="'+i+'">'+mmss(n.t)+'</span>'
+     +'<button data-del="'+i+'">删除</button></div><div class="nb">'+esc(n.x)+'</div></div>';
+  }).join('');
+}
+renderNotes();
+
+var editT=0;
+function openSheet(t){
+  editT=t||0;
+  document.getElementById('shT').textContent=mmss(editT);
+  document.getElementById('shX').value='';
+  document.getElementById('shN').classList.add('on');
+  setTimeout(function(){document.getElementById('shX').focus()},120);
+}
+document.getElementById('shN').addEventListener('click',function(ev){
+  if(ev.target===this)this.classList.remove('on');});
+document.getElementById('shSave').addEventListener('click',function(){
+  var x=document.getElementById('shX').value.trim();
+  if(x){NOTES.push({t:editT,x:x});save('rd_notes',JSON.stringify(NOTES));renderNotes();}
+  document.getElementById('shN').classList.remove('on');
+  if(cur!=='notes')setTab('notes');
+});
+document.getElementById('shCancel').addEventListener('click',function(){
+  document.getElementById('shN').classList.remove('on');});
+document.addEventListener('click',function(ev){
+  if(ev.target.closest('#btnAdd')){openSheet(A.currentTime||0);return}
+  if(!ev.target.closest('#btnExp'))return;
+  if(!NOTES.length)return alert('还没有笔记');
+  var txt='# 笔记 · '+D.title+'\n\n'+NOTES.sort(function(a,b){return a.t-b.t}).map(function(n){
+    return '- ['+mmss(n.t)+'] '+n.x;
+  }).join('\n');
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/markdown'}));
+  a.download='笔记_'+D.title.replace(/[^\w\u4e00-\u9fa5]+/g,'_')+'.md';a.click();
+});
+
+/* ---------- 事件委托 ---------- */
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-t]');
+  if(t&&!ev.target.closest('[data-note]')){
+    var s=+t.getAttribute('data-t')||0;
+    // 找下一句作为结束点
+    var end=null;
+    for(var i=0;i<D.sentences.length;i++){if(D.sentences[i].t>s+0.4){end=D.sentences[i].t;break}}
+    playAt(s,end&&end-s<14?end:null);
+    document.querySelectorAll('.lt').forEach(function(x){x.classList.remove('act')});
+    if(t.classList.contains('lt'))t.classList.add('act');
+    return;
+  }
+  var nt=ev.target.closest('[data-note]');
+  if(nt){var n=NOTES.sort(function(a,b){return a.t-b.t})[+nt.getAttribute('data-note')];
+    if(n)playAt(n.t,null);return}
+  var del=ev.target.closest('[data-del]');
+  if(del){var idx=+del.getAttribute('data-del');
+    NOTES.sort(function(a,b){return a.t-b.t});NOTES.splice(idx,1);
+    save('rd_notes',JSON.stringify(NOTES));renderNotes();return}
+  var ln=ev.target.closest('.ln-btn');
+  if(ln){openSheet(+ln.getAttribute('data-t')||0);return}
+});
+function markActive(){
+  var t=A.currentTime,best=null;
+  document.querySelectorAll('.lt').forEach(function(x){x.classList.remove('act')});
+  for(var i=D.sentences.length-1;i>=0;i--){if(D.sentences[i].t<=t+0.3){best=D.sentences[i];break}}
+  if(best){var el=document.querySelector('.lt[data-t="'+best.t+'"]');if(el)el.classList.add('act')}
+}
+
+/* ---------- 搜索 ---------- */
+document.getElementById('btnSearch').addEventListener('click',function(){
+  document.getElementById('shSearch').classList.add('on');
+  setTimeout(function(){document.getElementById('q').focus()},120);
+});
+document.getElementById('shSearch').addEventListener('click',function(ev){
+  if(ev.target===this)this.classList.remove('on');});
+document.getElementById('q').addEventListener('input',function(){
+  var q=this.value.trim().toLowerCase(),h=[];
+  if(q.length<1){document.getElementById('res').innerHTML='';return}
+  D.sentences.forEach(function(s){
+    if(s.s.toLowerCase().indexOf(q)>=0||(s.cn||'').toLowerCase().indexOf(q)>=0){
+      h.push('<div class="r" data-t="'+s.t+'"><span class="tm">'+mmss(s.t)+'</span>'+esc(s.s.slice(0,90))+'</div>');
+    }
+  });
+  D.cards.forEach(function(c){
+    if((c.head+' '+c.src).toLowerCase().indexOf(q)>=0){
+      h.push('<div class="r" data-t="'+(c.t||0)+'"><span class="tm">'+mmss(c.t||0)+'</span>▣ '+esc(c.head)+'</div>');
+    }
+  });
+  document.getElementById('res').innerHTML=h.slice(0,40).join('')||'<div class="empty">没有找到</div>';
+});
+document.getElementById('res').addEventListener('click',function(ev){
+  var r=ev.target.closest('.r');if(!r)return;
+  playAt(+r.getAttribute('data-t')||0,null);
+  document.getElementById('shSearch').classList.remove('on');
+});
+
+/* ---------- 设置 ---------- */
+var zb=document.getElementById('btnZh');
+zb.addEventListener('click',function(){
+  document.body.classList.toggle('nocn');
+  var on=document.body.classList.contains('nocn');
+  save('rd_nocn',on?'1':'0');zb.classList.toggle('on',on);
+});
+if(localStorage.getItem('rd_nocn')==='1'){document.body.classList.add('nocn');
+  document.getElementById('btnZh').classList.add('on');}
+document.getElementById('btnTheme').addEventListener('click',function(){
+  var n=document.documentElement.getAttribute('data-theme')==='night';
+  document.documentElement.setAttribute('data-theme',n?'paper':'night');
+  save('rd_theme',n?'paper':'night');
+});
+if(localStorage.getItem('rd_theme')==='night')document.documentElement.setAttribute('data-theme','night');
+var FS=+(localStorage.getItem('rd_fs')||19);
+function setFS(v){FS=Math.min(24,Math.max(15,v));document.documentElement.style.setProperty('--en-size',FS+'px');
+  document.documentElement.style.setProperty('--cn-size',(FS-5)+'px');save('rd_fs',FS)}
+setFS(FS);
+document.getElementById('btnFont').addEventListener('click',function(){
+  setFS(FS>=23?15:FS+1);this.textContent='Aa '+(FS-19||'');
+});
+document.getElementById('btnFont').textContent='Aa';
+
+/* ---------- 断点续读 ---------- */
+(function(){
+  var ban=document.getElementById('resume');
+  if(pos>20){
+    ban.classList.add('on');
+    document.querySelector('#resume span').textContent='上次听到 '+mmss(pos)+' 附近';
+    document.getElementById('resumeGo').addEventListener('click',function(){
+      A.currentTime=pos;ban.classList.remove('on');A.play();});
+    document.getElementById('resumeX').addEventListener('click',function(){ban.classList.remove('on')});
+  }
+})();
+
+/* ---------- 初始化 ---------- */
+document.getElementById('pt').textContent='0:00 / '+mmss(D.dur);
+A.src=D.audio;
+var qs=(location.search.match(/tab=(\w+)/)||[])[1]||location.hash.replace('#','');
+if(qs&&views.indexOf(qs)>=0)setTab(qs);
+else if(tabSaved&&tabSaved!=='read')setTab(tabSaved);
+else setTab('read');
+})();
+</script></body></html>

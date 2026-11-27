@@ -1,0 +1,531 @@
+[
+ {
+  "slug": "p01",
+  "folder": "KlayThompson-豪宅精读",
+  "cat": "01",
+  "dur": 1219.558458,
+  "audio": "audio/p01.mp3",
+  "docs": [
+   {
+    "url": "docx/p01-d0.docx",
+    "name": "KlayThompson×PlaqueBoyMax 豪宅参观精读.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p02",
+  "folder": "MCJin-JayPark精读",
+  "cat": "01",
+  "dur": 3482.087619,
+  "audio": "audio/p02.mp3",
+  "docs": [
+   {
+    "url": "docx/p02-d0.docx",
+    "name": "MCJin-JayPark_精读划重点.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p03",
+  "folder": "勒布朗-萨凡纳精读",
+  "cat": "01",
+  "dur": 707.88356,
+  "audio": "audio/p03.mp3",
+  "docs": [
+   {
+    "url": "docx/p03-d0.docx",
+    "name": "勒布朗×萨凡纳 家中的珍藏 精读.docx"
+   },
+   {
+    "url": "docx/p03-d1.docx",
+    "name": "音频①逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p03-d2.docx",
+    "name": "音频②逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p03-d3.docx",
+    "name": "音频③逐句精读_睡前读物.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p04",
+  "folder": "卡梅罗-JCole精读",
+  "cat": "01",
+  "dur": 6120.937868,
+  "audio": "audio/p04.mp3",
+  "docs": [
+   {
+    "url": "docx/p04-d0.docx",
+    "name": "卡梅罗×J.Cole 7PM精读.docx"
+   },
+   {
+    "url": "docx/p04-d1.docx",
+    "name": "音频①逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p04-d2.docx",
+    "name": "音频②逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p04-d3.docx",
+    "name": "音频③逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p04-d4.docx",
+    "name": "音频④逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p04-d5.docx",
+    "name": "音频⑤逐句精读_睡前读物.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p05",
+  "folder": "卡梅罗-林书豪精读",
+  "cat": "01",
+  "dur": 4197.895601,
+  "audio": "audio/p05.mp3",
+  "docs": [
+   {
+    "url": "docx/p05-d0.docx",
+    "name": "卡梅罗×林书豪 7PM精读.docx"
+   },
+   {
+    "url": "docx/p05-d1.docx",
+    "name": "音频①逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p05-d2.docx",
+    "name": "音频②逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p05-d3.docx",
+    "name": "音频③逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p05-d4.docx",
+    "name": "音频④逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p05-d5.docx",
+    "name": "音频⑤逐句精读_睡前读物.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p06",
+  "folder": "卡梅罗x林书豪_完整版",
+  "cat": "01",
+  "dur": 4197.895601,
+  "audio": "audio/p06.mp3",
+  "docs": [
+   {
+    "url": "docx/p06-d0.docx",
+    "name": "卡梅罗x林书豪_完整精读.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p07",
+  "folder": "林书豪-NBALegends精读",
+  "cat": "01",
+  "dur": 1167.0,
+  "audio": "audio/p07.mp3",
+  "docs": [
+   {
+    "url": "docx/p07-d0.docx",
+    "name": "林书豪NBA传奇逐句精读_音频1.docx"
+   },
+   {
+    "url": "docx/p07-d1.docx",
+    "name": "林书豪NBA传奇逐句精读_音频2.docx"
+   },
+   {
+    "url": "docx/p07-d2.docx",
+    "name": "林书豪NBA传奇逐句精读_音频3.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p08",
+  "folder": "林书豪-PabloTorre精读",
+  "cat": "01",
+  "dur": 2885.0,
+  "audio": "audio/p08.mp3",
+  "docs": [
+   {
+    "url": "docx/p08-d0.docx",
+    "name": "林书豪×PabloTorre 逐句精读.docx"
+   },
+   {
+    "url": "docx/p08-d1.docx",
+    "name": "林书豪逐句精读_音频1.docx"
+   },
+   {
+    "url": "docx/p08-d2.docx",
+    "name": "林书豪逐句精读_音频1_高亮解读.docx"
+   },
+   {
+    "url": "docx/p08-d3.docx",
+    "name": "林书豪逐句精读_音频2.docx"
+   },
+   {
+    "url": "docx/p08-d4.docx",
+    "name": "林书豪逐句精读_音频2_高亮解读.docx"
+   },
+   {
+    "url": "docx/p08-d5.docx",
+    "name": "林书豪逐句精读_音频3.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p09",
+  "folder": "林书豪-RogerMontgomery精读",
+  "cat": "01",
+  "dur": 3470.048083,
+  "audio": "audio/p09.mp3",
+  "docs": [
+   {
+    "url": "docx/p09-d0.docx",
+    "name": "林书豪×RogerMontgomery_精读课_第1期.docx"
+   },
+   {
+    "url": "docx/p09-d1.docx",
+    "name": "林书豪×RogerMontgomery_精读课_第2期.docx"
+   },
+   {
+    "url": "docx/p09-d2.docx",
+    "name": "第①期逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p09-d3.docx",
+    "name": "第①期逐句精读_高亮解读.docx"
+   },
+   {
+    "url": "docx/p09-d4.docx",
+    "name": "第②期逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p09-d5.docx",
+    "name": "第②期逐句精读_高亮解读.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p10",
+  "folder": "林疯狂解析-阿马雷",
+  "cat": "01",
+  "dur": 385.056508,
+  "audio": "audio/p10.mp3",
+  "docs": [
+   {
+    "url": "docx/p10-d0.docx",
+    "name": "卡梅罗×阿马雷 林疯狂解析 精读.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p11",
+  "folder": "AllIn-AI泡沫精读",
+  "cat": "02",
+  "dur": 500.0,
+  "audio": "audio/p11.mp3",
+  "docs": [
+   {
+    "url": "docx/p11-d0.docx",
+    "name": "AllIn×Chamath AI泡沫段精读.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p12",
+  "folder": "Anthropic-Bloomberg精读",
+  "cat": "02",
+  "dur": 2859.908934,
+  "audio": "audio/p12.mp3",
+  "docs": [
+   {
+    "url": "docx/p12-d0.docx",
+    "name": "Anthropic-Bloomberg 逐句精读.docx"
+   },
+   {
+    "url": "docx/p12-d1.docx",
+    "name": "Anthropic-Bloomberg 黄色标注精讲.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p13",
+  "folder": "Anthropic-IPO路演精读",
+  "cat": "02",
+  "dur": 2505.688526,
+  "audio": "audio/p13.mp3",
+  "docs": [
+   {
+    "url": "docx/p13-d0.docx",
+    "name": "Anthropic IPO路演精读.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p14",
+  "folder": "Bartlett-Grantham精读",
+  "cat": "02",
+  "dur": 6090.865034,
+  "audio": "audio/p14.mp3",
+  "docs": [],
+  "reader": null
+ },
+ {
+  "slug": "p15",
+  "folder": "BigTechnology-GaryMarcus精读",
+  "cat": "02",
+  "dur": 3635.670204,
+  "audio": "audio/p15.mp3",
+  "docs": [
+   {
+    "url": "docx/p15-d0.docx",
+    "name": "BigTechnology×GaryMarcus Anthropic看空精读.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p16",
+  "folder": "BigTechnology-Levie看多精读",
+  "cat": "02",
+  "dur": 3209.415692,
+  "audio": "audio/p16.mp3",
+  "docs": [],
+  "reader": null
+ },
+ {
+  "slug": "p17",
+  "folder": "DOAC-Eisman精读",
+  "cat": "02",
+  "dur": 5380.412245,
+  "audio": "audio/p17.mp3",
+  "docs": [],
+  "reader": "reader.html"
+ },
+ {
+  "slug": "p18",
+  "folder": "EmilyChang-Waymo精读",
+  "cat": "02",
+  "dur": 1441.518005,
+  "audio": "audio/p18.mp3",
+  "docs": [
+   {
+    "url": "docx/p18-d0.docx",
+    "name": "Waymo-EmilyChang 无人驾驶的赌注 逐句精读.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p19",
+  "folder": "HowardMarks-1999精读",
+  "cat": "02",
+  "dur": 1479.71483,
+  "audio": "audio/p19.mp3",
+  "docs": [],
+  "reader": "reader.html"
+ },
+ {
+  "slug": "p20",
+  "folder": "Ilya-Sutskever精读",
+  "cat": "02",
+  "dur": 5504.05068,
+  "audio": "audio/p20.mp3",
+  "docs": [],
+  "reader": "reader.html"
+ },
+ {
+  "slug": "p21",
+  "folder": "Jensen-Bloomberg精读",
+  "cat": "02",
+  "dur": 921.1,
+  "audio": "audio/p21.mp3",
+  "docs": [
+   {
+    "url": "docx/p21-d0.docx",
+    "name": "JensenHuang×高压问答精读.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p22",
+  "folder": "MichelleToh-Eisman精读",
+  "cat": "02",
+  "dur": 2068.012426,
+  "audio": "audio/p22.mp3",
+  "docs": [
+   {
+    "url": "docx/p22-d0.docx",
+    "name": "SteveEisman 美国的AI赌注 逐句精读.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p23",
+  "folder": "诺兰-奥德赛剧组精读",
+  "cat": "03",
+  "dur": 2502.577052,
+  "audio": "audio/p23.mp3",
+  "docs": [
+   {
+    "url": "docx/p23-d0.docx",
+    "name": "诺兰×奥德赛 逐句精读.docx"
+   },
+   {
+    "url": "docx/p23-d1.docx",
+    "name": "诺兰×奥德赛剧组 BBC专访精读.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p24",
+  "folder": "马凯硕-王赓武精读",
+  "cat": "03",
+  "dur": 3038.818685,
+  "audio": "audio/p24.mp3",
+  "docs": [
+   {
+    "url": "docx/p24-d0.docx",
+    "name": "音频①逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p24-d1.docx",
+    "name": "音频②逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p24-d2.docx",
+    "name": "音频③逐句精读_睡前读物.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p25",
+  "folder": "JonathanLittle-510现金桌精读",
+  "cat": "04",
+  "dur": 1620.054966,
+  "audio": "audio/p25.mp3",
+  "docs": [
+   {
+    "url": "docx/p25-d0.docx",
+    "name": "JonathanLittle 510现金桌 全程精读.docx"
+   },
+   {
+    "url": "docx/p25-d1.docx",
+    "name": "音频①逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p25-d2.docx",
+    "name": "音频②逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p25-d3.docx",
+    "name": "音频③逐句精读_睡前读物.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p26",
+  "folder": "Poker-Tournament精读",
+  "cat": "04",
+  "dur": 587.08898,
+  "audio": "audio/p26.mp3",
+  "docs": [
+   {
+    "url": "docx/p26-d0.docx",
+    "name": "Poker-3Bet 逐句精读.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p27",
+  "folder": "付鹏-AI漫剧精读",
+  "cat": "05",
+  "dur": 832.319274,
+  "audio": "audio/p27.mp3",
+  "docs": [
+   {
+    "url": "docx/p27-d0.docx",
+    "name": "付鹏×AI漫剧为什么全亏 精读.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p28",
+  "folder": "李迅雷-房地产何时见底精读",
+  "cat": "05",
+  "dur": 3525.694694,
+  "audio": "audio/p28.mp3",
+  "docs": [
+   {
+    "url": "docx/p28-d0.docx",
+    "name": "李迅雷×房地产何时见底 精读.docx"
+   }
+  ],
+  "reader": null
+ },
+ {
+  "slug": "p29",
+  "folder": "雅思Band9口语精读",
+  "cat": "06",
+  "dur": 1105.091882,
+  "audio": "audio/p29.mp3",
+  "docs": [
+   {
+    "url": "docx/p29-d0.docx",
+    "name": "雅思Band9口语精读_E01_LookEasy.docx"
+   },
+   {
+    "url": "docx/p29-d1.docx",
+    "name": "雅思Band9逐句精读_E01_LookEasy.docx"
+   },
+   {
+    "url": "docx/p29-d2.docx",
+    "name": "雅思Band9逐句精读_E01_答复版.docx"
+   },
+   {
+    "url": "docx/p29-d3.docx",
+    "name": "雅思Band9逐句精读_E01_答复版2.docx"
+   },
+   {
+    "url": "docx/p29-d4.docx",
+    "name": "雅思Band9逐句精读_E02_Travel.docx"
+   },
+   {
+    "url": "docx/p29-d5.docx",
+    "name": "雅思Band9逐句精读_E02_答复版.docx"
+   }
+  ],
+  "reader": null
+ }
+]
