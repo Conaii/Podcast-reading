@@ -336,6 +336,24 @@
    {
     "url": "docx/p30-d0.docx",
     "name": "Eisman_AI泡沫真相_精读.docx"
+   },
+   {
+    "url": "docx/p30-d1.docx",
+    "name": "~$sman_AI泡沫真相_精读.docx"
+   }
+  ],
+  "reader": "reader.html"
+ },
+ {
+  "slug": "p31",
+  "folder": "Eisman-WeeklyWrap-AI复盘精读",
+  "cat": "02",
+  "dur": 1822.056916,
+  "audio": "audio/p31.mp3",
+  "docs": [
+   {
+    "url": "docx/p31-d0.docx",
+    "name": "Eisman_WeeklyWrap_精读.docx"
    }
   ],
   "reader": "reader.html"
