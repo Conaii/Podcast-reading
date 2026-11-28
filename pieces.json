@@ -419,6 +419,20 @@
   "reader": null
  },
  {
+  "slug": "p32",
+  "folder": "Tilbury-崩盘准备精读",
+  "cat": "02",
+  "dur": 1267.947483,
+  "audio": "audio/p32.mp3",
+  "docs": [
+   {
+    "url": "docx/p32-d0.docx",
+    "name": "Tilbury_崩盘准备_精读.docx"
+   }
+  ],
+  "reader": "reader.html"
+ },
+ {
   "slug": "p23",
   "folder": "诺兰-奥德赛剧组精读",
   "cat": "03",
