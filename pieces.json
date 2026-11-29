@@ -83,6 +83,14 @@
    {
     "url": "docx/p04-d5.docx",
     "name": "音频⑤逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p04-d6.docx",
+    "name": "音频⑥逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p04-d7.docx",
+    "name": "音频⑦逐句精读_睡前读物.docx"
    }
   ],
   "reader": null
@@ -117,6 +125,14 @@
    {
     "url": "docx/p05-d5.docx",
     "name": "音频⑤逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p05-d6.docx",
+    "name": "音频⑥逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p05-d7.docx",
+    "name": "音频⑦逐句精读_睡前读物.docx"
    }
   ],
   "reader": null
@@ -187,6 +203,14 @@
    {
     "url": "docx/p08-d5.docx",
     "name": "林书豪逐句精读_音频3.docx"
+   },
+   {
+    "url": "docx/p08-d6.docx",
+    "name": "林书豪逐句精读_音频3_高亮解读.docx"
+   },
+   {
+    "url": "docx/p08-d7.docx",
+    "name": "林书豪逐句精读_音频4.docx"
    }
   ],
   "reader": null
@@ -428,6 +452,34 @@
    {
     "url": "docx/p33-d0.docx",
     "name": "Netflix_流媒体王座_全量精读.docx"
+   },
+   {
+    "url": "docx/p33-d1.docx",
+    "name": "Netflix_流媒体王座_逐句_第1册.docx"
+   },
+   {
+    "url": "docx/p33-d2.docx",
+    "name": "Netflix_流媒体王座_逐句_第2册.docx"
+   },
+   {
+    "url": "docx/p33-d3.docx",
+    "name": "Netflix_流媒体王座_逐句_第3册.docx"
+   },
+   {
+    "url": "docx/p33-d4.docx",
+    "name": "Netflix_流媒体王座_逐句_第4册.docx"
+   },
+   {
+    "url": "docx/p33-d5.docx",
+    "name": "Netflix_流媒体王座_逐句_第5册.docx"
+   },
+   {
+    "url": "docx/p33-d6.docx",
+    "name": "Netflix_流媒体王座_逐句_第6册.docx"
+   },
+   {
+    "url": "docx/p33-d7.docx",
+    "name": "Netflix_流媒体王座_逐句精读.docx"
    }
   ],
   "reader": "reader.html"
@@ -584,6 +636,14 @@
    {
     "url": "docx/p29-d5.docx",
     "name": "雅思Band9逐句精读_E02_答复版.docx"
+   },
+   {
+    "url": "docx/p29-d6.docx",
+    "name": "雅思Band9_E03_问答版.docx"
+   },
+   {
+    "url": "docx/p29-d7.docx",
+    "name": "雅思Band9逐句精读_E03_Oman.docx"
    }
   ],
   "reader": null
