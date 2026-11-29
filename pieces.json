@@ -419,6 +419,20 @@
   "reader": null
  },
  {
+  "slug": "p33",
+  "folder": "Netflix-流媒体王座精读",
+  "cat": "02",
+  "dur": 2644.218776,
+  "audio": "audio/p33.mp3",
+  "docs": [
+   {
+    "url": "docx/p33-d0.docx",
+    "name": "Netflix_流媒体王座_全量精读.docx"
+   }
+  ],
+  "reader": "reader.html"
+ },
+ {
   "slug": "p32",
   "folder": "Tilbury-崩盘准备精读",
   "cat": "02",
