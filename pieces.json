@@ -101,6 +101,18 @@
    {
     "url": "docx/p04-d8.docx",
     "name": "音频⑧逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p04-d9.docx",
+    "name": "音频⑨逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p04-d10.docx",
+    "name": "音频⑩逐句精读_睡前读物.docx"
+   },
+   {
+    "url": "docx/p04-d11.docx",
+    "name": "音频⑪逐句精读_睡前读物.docx"
    }
   ],
   "pdfs": [],
@@ -233,6 +245,10 @@
    {
     "url": "docx/p08-d8.docx",
     "name": "林书豪逐句精读_音频5.docx"
+   },
+   {
+    "url": "docx/p08-d9.docx",
+    "name": "林书豪逐句精读_音频6.docx"
    }
   ],
   "pdfs": [],
@@ -520,31 +536,39 @@
    },
    {
     "url": "docx/p33-d2.docx",
-    "name": "Netflix_流媒体王座_逐句_第1册.docx"
+    "name": "Netflix_流媒体王座_红字解答_第2段.docx"
    },
    {
     "url": "docx/p33-d3.docx",
-    "name": "Netflix_流媒体王座_逐句_第2册.docx"
+    "name": "Netflix_流媒体王座_逐句_第1册.docx"
    },
    {
     "url": "docx/p33-d4.docx",
-    "name": "Netflix_流媒体王座_逐句_第3册.docx"
+    "name": "Netflix_流媒体王座_逐句_第2册.docx"
    },
    {
     "url": "docx/p33-d5.docx",
-    "name": "Netflix_流媒体王座_逐句_第4册.docx"
+    "name": "Netflix_流媒体王座_逐句_第3册.docx"
    },
    {
     "url": "docx/p33-d6.docx",
-    "name": "Netflix_流媒体王座_逐句_第5册.docx"
+    "name": "Netflix_流媒体王座_逐句_第4册.docx"
    },
    {
     "url": "docx/p33-d7.docx",
-    "name": "Netflix_流媒体王座_逐句_第6册.docx"
+    "name": "Netflix_流媒体王座_逐句_第5册.docx"
    },
    {
     "url": "docx/p33-d8.docx",
+    "name": "Netflix_流媒体王座_逐句_第6册.docx"
+   },
+   {
+    "url": "docx/p33-d9.docx",
     "name": "Netflix_流媒体王座_逐句精读.docx"
+   },
+   {
+    "url": "docx/p33-d10.docx",
+    "name": "Netflix_流媒体王座_逐句精读_批注版.docx"
    }
   ],
   "pdfs": [
@@ -558,31 +582,39 @@
    },
    {
     "url": "docx/p33-pdf2.pdf",
-    "name": "Netflix_流媒体王座_逐句_第1册.pdf"
+    "name": "Netflix_流媒体王座_红字解答_第2段.pdf"
    },
    {
     "url": "docx/p33-pdf3.pdf",
-    "name": "Netflix_流媒体王座_逐句_第2册.pdf"
+    "name": "Netflix_流媒体王座_逐句_第1册.pdf"
    },
    {
     "url": "docx/p33-pdf4.pdf",
-    "name": "Netflix_流媒体王座_逐句_第3册.pdf"
+    "name": "Netflix_流媒体王座_逐句_第2册.pdf"
    },
    {
     "url": "docx/p33-pdf5.pdf",
-    "name": "Netflix_流媒体王座_逐句_第4册.pdf"
+    "name": "Netflix_流媒体王座_逐句_第3册.pdf"
    },
    {
     "url": "docx/p33-pdf6.pdf",
-    "name": "Netflix_流媒体王座_逐句_第5册.pdf"
+    "name": "Netflix_流媒体王座_逐句_第4册.pdf"
    },
    {
     "url": "docx/p33-pdf7.pdf",
-    "name": "Netflix_流媒体王座_逐句_第6册.pdf"
+    "name": "Netflix_流媒体王座_逐句_第5册.pdf"
    },
    {
     "url": "docx/p33-pdf8.pdf",
+    "name": "Netflix_流媒体王座_逐句_第6册.pdf"
+   },
+   {
+    "url": "docx/p33-pdf9.pdf",
     "name": "Netflix_流媒体王座_逐句精读.pdf"
+   },
+   {
+    "url": "docx/p33-pdf10.pdf",
+    "name": "Netflix_流媒体王座_逐句精读_批注版.pdf"
    }
   ],
   "reader": "reader.html",
@@ -787,6 +819,18 @@
    {
     "url": "docx/p29-d8.docx",
     "name": "雅思Band9逐句精读_E03_答复版.docx"
+   },
+   {
+    "url": "docx/p29-d9.docx",
+    "name": "雅思Band9_E04_问答版.docx"
+   },
+   {
+    "url": "docx/p29-d10.docx",
+    "name": "雅思Band9逐句精读_E04_Hurry.docx"
+   },
+   {
+    "url": "docx/p29-d11.docx",
+    "name": "雅思Band9逐句精读_E05_Eminem.docx"
    }
   ],
   "pdfs": [],
