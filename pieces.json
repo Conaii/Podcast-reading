@@ -11,6 +11,7 @@
     "name": "KlayThompson×PlaqueBoyMax 豪宅参观精读.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -26,6 +27,7 @@
     "name": "MCJin-JayPark_精读划重点.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -53,6 +55,7 @@
     "name": "音频③逐句精读_睡前读物.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -100,6 +103,7 @@
     "name": "音频⑧逐句精读_睡前读物.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -143,6 +147,7 @@
     "name": "音频⑦逐句精读_睡前读物.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -158,6 +163,7 @@
     "name": "卡梅罗x林书豪_完整精读.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -181,6 +187,7 @@
     "name": "林书豪NBA传奇逐句精读_音频3.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -228,6 +235,7 @@
     "name": "林书豪逐句精读_音频5.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -263,6 +271,7 @@
     "name": "第②期逐句精读_高亮解读.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -278,6 +287,7 @@
     "name": "卡梅罗×阿马雷 林疯狂解析 精读.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -293,6 +303,7 @@
     "name": "AllIn×Chamath AI泡沫段精读.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -312,6 +323,7 @@
     "name": "Anthropic-Bloomberg 黄色标注精讲.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -327,6 +339,7 @@
     "name": "Anthropic IPO路演精读.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -337,6 +350,7 @@
   "dur": 6090.865034,
   "audio": "audio/p14.mp3",
   "docs": [],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -352,6 +366,12 @@
     "name": "BigTechnology×GaryMarcus Anthropic看空精读.docx"
    }
   ],
+  "pdfs": [
+   {
+    "url": "docx/p15-pdf0.pdf",
+    "name": "BigTechnology_看空精读_打印版.pdf"
+   }
+  ],
   "reader": null,
   "extras": []
  },
@@ -362,6 +382,7 @@
   "dur": 3209.415692,
   "audio": "audio/p16.mp3",
   "docs": [],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -372,6 +393,7 @@
   "dur": 5380.412245,
   "audio": "audio/p17.mp3",
   "docs": [],
+  "pdfs": [],
   "reader": "reader.html",
   "extras": []
  },
@@ -391,6 +413,7 @@
     "name": "~$sman_AI泡沫真相_精读.docx"
    }
   ],
+  "pdfs": [],
   "reader": "reader.html",
   "extras": []
  },
@@ -406,6 +429,7 @@
     "name": "Eisman_WeeklyWrap_精读.docx"
    }
   ],
+  "pdfs": [],
   "reader": "reader.html",
   "extras": []
  },
@@ -421,6 +445,7 @@
     "name": "Waymo-EmilyChang 无人驾驶的赌注 逐句精读.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -431,6 +456,7 @@
   "dur": 1479.71483,
   "audio": "audio/p19.mp3",
   "docs": [],
+  "pdfs": [],
   "reader": "reader.html",
   "extras": []
  },
@@ -441,6 +467,7 @@
   "dur": 5504.05068,
   "audio": "audio/p20.mp3",
   "docs": [],
+  "pdfs": [],
   "reader": "reader.html",
   "extras": []
  },
@@ -456,6 +483,7 @@
     "name": "JensenHuang×高压问答精读.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -471,6 +499,7 @@
     "name": "SteveEisman 美国的AI赌注 逐句精读.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -518,6 +547,44 @@
     "name": "Netflix_流媒体王座_逐句精读.docx"
    }
   ],
+  "pdfs": [
+   {
+    "url": "docx/p33-pdf0.pdf",
+    "name": "Netflix_流媒体王座_全量精读.pdf"
+   },
+   {
+    "url": "docx/p33-pdf1.pdf",
+    "name": "Netflix_流媒体王座_批注解答.pdf"
+   },
+   {
+    "url": "docx/p33-pdf2.pdf",
+    "name": "Netflix_流媒体王座_逐句_第1册.pdf"
+   },
+   {
+    "url": "docx/p33-pdf3.pdf",
+    "name": "Netflix_流媒体王座_逐句_第2册.pdf"
+   },
+   {
+    "url": "docx/p33-pdf4.pdf",
+    "name": "Netflix_流媒体王座_逐句_第3册.pdf"
+   },
+   {
+    "url": "docx/p33-pdf5.pdf",
+    "name": "Netflix_流媒体王座_逐句_第4册.pdf"
+   },
+   {
+    "url": "docx/p33-pdf6.pdf",
+    "name": "Netflix_流媒体王座_逐句_第5册.pdf"
+   },
+   {
+    "url": "docx/p33-pdf7.pdf",
+    "name": "Netflix_流媒体王座_逐句_第6册.pdf"
+   },
+   {
+    "url": "docx/p33-pdf8.pdf",
+    "name": "Netflix_流媒体王座_逐句精读.pdf"
+   }
+  ],
   "reader": "reader.html",
   "extras": [
    {
@@ -554,6 +621,7 @@
     "name": "Tilbury_崩盘准备_精读.docx"
    }
   ],
+  "pdfs": [],
   "reader": "reader.html",
   "extras": []
  },
@@ -573,6 +641,7 @@
     "name": "诺兰×奥德赛剧组 BBC专访精读.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -596,6 +665,7 @@
     "name": "音频③逐句精读_睡前读物.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -623,6 +693,7 @@
     "name": "音频③逐句精读_睡前读物.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -638,6 +709,7 @@
     "name": "Poker-3Bet 逐句精读.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -653,6 +725,7 @@
     "name": "付鹏×AI漫剧为什么全亏 精读.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -668,6 +741,7 @@
     "name": "李迅雷×房地产何时见底 精读.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  },
@@ -715,6 +789,7 @@
     "name": "雅思Band9逐句精读_E03_答复版.docx"
    }
   ],
+  "pdfs": [],
   "reader": null,
   "extras": []
  }
