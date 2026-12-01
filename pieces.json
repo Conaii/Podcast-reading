@@ -13,7 +13,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p02",
@@ -29,7 +30,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p03",
@@ -57,7 +59,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p04",
@@ -117,7 +120,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p05",
@@ -161,7 +165,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p06",
@@ -177,7 +182,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p07",
@@ -201,7 +207,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p08",
@@ -253,7 +260,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p09",
@@ -289,7 +297,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p10",
@@ -305,7 +314,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p11",
@@ -321,7 +331,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p12",
@@ -341,7 +352,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p13",
@@ -357,7 +369,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p14",
@@ -368,7 +381,8 @@
   "docs": [],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p15",
@@ -389,7 +403,8 @@
    }
   ],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p16",
@@ -400,7 +415,8 @@
   "docs": [],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p17",
@@ -411,7 +427,8 @@
   "docs": [],
   "pdfs": [],
   "reader": "reader.html",
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p30",
@@ -431,7 +448,8 @@
   ],
   "pdfs": [],
   "reader": "reader.html",
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p31",
@@ -447,7 +465,8 @@
   ],
   "pdfs": [],
   "reader": "reader.html",
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p18",
@@ -463,7 +482,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p19",
@@ -474,7 +494,8 @@
   "docs": [],
   "pdfs": [],
   "reader": "reader.html",
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p20",
@@ -485,7 +506,8 @@
   "docs": [],
   "pdfs": [],
   "reader": "reader.html",
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p21",
@@ -501,7 +523,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p22",
@@ -517,7 +540,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p33",
@@ -639,7 +663,11 @@
     "url": "audio/p33-d4.mp3",
     "dur": 660.2
    }
-  ]
+  ],
+  "page": {
+   "url": "p33-page.html",
+   "title": "红字精读（带音频）"
+  }
  },
  {
   "slug": "p32",
@@ -655,7 +683,8 @@
   ],
   "pdfs": [],
   "reader": "reader.html",
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p23",
@@ -675,7 +704,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p24",
@@ -699,7 +729,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p25",
@@ -727,7 +758,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p26",
@@ -743,7 +775,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p27",
@@ -759,7 +792,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p28",
@@ -775,7 +809,8 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  },
  {
   "slug": "p29",
@@ -835,6 +870,7 @@
   ],
   "pdfs": [],
   "reader": null,
-  "extras": []
+  "extras": [],
+  "page": {}
  }
 ]
